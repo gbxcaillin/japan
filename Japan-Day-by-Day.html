@@ -2102,13 +2102,14 @@ function saveEverything(btn){
 
 // ---------- trip kit view ----------
 var FLIGHTS = [
+  ["Tue 16 Feb", "QF454", "Melbourne T1 15:00", "Sydney T3 16:25", "Qantas, separate booking. Sydney T3 is domestic and CZ302 leaves from T1 international: collect your bags, transfer terminals (train, T-Bus or taxi) and check in again. 5 h 40 min gap"],
   ["Tue 16 Feb", "CZ302", "Sydney T1 22:05", "Guangzhou T2 05:00 (Wed)", "Change in Guangzhou: 3 h 50 min"],
   ["Wed 17 Feb", "CZ385", "Guangzhou T2 08:50", "Haneda T3 13:35", "Check-in closes 45 min before departure"],
   ["Wed 3 Mar", "CZ386", "Haneda T3 15:05", "Guangzhou T2 19:10", "Check-in closes at 14:05. Change in Guangzhou: 1 h 40 min"],
   ["Wed 3 Mar", "CZ325", "Guangzhou T2 20:50", "Sydney T1 09:25 (Thu 4 Mar)", "Check-in closes 45 min before departure"]
 ];
 function flightsHtml(){
-  return '<h2 class="kit-h" id="k-flights">Flights</h2><div class="kitbox"><p class="meta small">China Southern, Business, 2 bags each.</p><ul class="helplist">'
+  return '<h2 class="kit-h" id="k-flights">Flights</h2><div class="kitbox"><p class="meta small">Qantas to Sydney, then China Southern Business, 2 bags each.</p><ul class="helplist">'
     + FLIGHTS.map(function(f){ return '<li><div><b>' + esc(f[0] + " · " + f[1]) + '</b><p class="meta small">' + esc(f[2] + " \u2192 " + f[3]) + '<br>' + esc(f[4]) + '</p></div></li>'; }).join("")
     + '</ul></div>';
 }
