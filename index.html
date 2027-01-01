@@ -7,6 +7,11 @@
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.hotel-ic { background: none; border: 0; }
 .hotel-ic span { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 6px; background: #c98a00; color: #fff; border: 2px solid #fff; font: 700 17px/1 var(--body); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .leaflet-tooltip.hotellab { border-color: #c98a00; }
+.fun-ic { background: none; border: 0; }
+.fun-ic span { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #c2477a; color: #fff; border: 2px solid #fff; font: 700 13px/1 var(--body); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.leaflet-tooltip.funlab { border-color: #c2477a; }
+.sight.fun { border-left: 4px solid #c2477a; }
+.brow.konbini { grid-template-columns: 1fr auto; align-items: start; }
 </style>
 <title>Japan Day by Day</title>
 <link rel="manifest" href="manifest.json">
@@ -1341,6 +1346,12 @@ function initMaps(){
       if (isS) mk.bindTooltip(x.o.n, {permanent: true, direction: "right", offset: [10, 0], className: "sightlab"});
       bounds.push(x.g);
     });
+    FUN.filter(function(f){ return f[1] === id; }).forEach(function(f){
+      L.marker([f[4], f[5]], {icon: L.divIcon({className: "fun-ic", html: "<span>\u2605</span>", iconSize: null, iconAnchor: [12, 12], popupAnchor: [0, -10]}), zIndexOffset: 300}).addTo(m)
+        .bindTooltip(f[2], {permanent: true, direction: "right", offset: [12, 0], className: "sightlab funlab"})
+        .bindPopup('<div class="pop"><b>' + esc(f[2]) + '</b><span class="jp" lang="ja">' + esc(f[3]) + '</span><span class="popmeta">' + esc(f[7]) + '</span><span class="poplinks"><button type="button" class="ref" data-go="f-' + f[0] + '">Details</button><a class="ref" href="' + funPin(f) + '" target="_blank" rel="noopener">Pin</a><a class="ref go" href="' + coordNav([f[4], f[5]]) + '" target="_blank" rel="noopener">Navigate</a></span></div>');
+      bounds.push([f[4], f[5]]);
+    });
     HOTEL_SLOTS.filter(function(sl){ return sl.c === id; }).forEach(function(sl){
       var h = tripGet("hotel", sl.id); if (!h || !h.lat) return;
       L.marker([h.lat, h.lng], {icon: L.divIcon({className: "hotel-ic", html: "<span>\u2302</span>", iconSize: null, iconAnchor: [15, 15], popupAnchor: [0, -12]}), zIndexOffset: 600}).addTo(m)
@@ -2115,7 +2126,7 @@ function flightsHtml(){
 }
 function kitHtml(){
   var h = '<section class="kit"><nav class="kitnav" aria-label="Trip kit sections">'
-    + [["k-help","Help"],["k-flights","Flights"],["k-hotels","Hotels"],["k-book","Bookings"],["trains","Trains"],["k-off","Offline"],["k-share","Share"]].map(function(x){ return '<a class="chip" href="#' + x[0] + '" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</nav>';
+    + [["k-help","Help"],["k-flights","Flights"],["k-hotels","Hotels"],["k-konbini","Konbini"],["k-book","Bookings"],["trains","Trains"],["k-off","Offline"],["k-share","Share"]].map(function(x){ return '<a class="chip" href="#' + x[0] + '" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</nav>';
   h += '<h2 class="kit-h" id="k-off">App and offline</h2><div class="kitbox"><p id="installStat">' + installText() + '</p><button type="button" class="chip on" data-install hidden>⤓ Install app</button>'
     + '<p>Save everything once on Wi-Fi before you fly: street maps for all five cities, step-free data, photos and artwork. Roughly 40 to 60 MB.</p>'
     + '<button type="button" class="chip on" id="saveAll">⤓ Save everything for offline</button><progress id="saveBar" max="1" value="0" hidden></progress>'
@@ -2130,6 +2141,7 @@ function kitHtml(){
     var list = bookable().filter(function(p){ return p.c === c; }); if (!list.length) return;
     h += '<h3 class="ph-cat">' + esc(CITY_NAMES[c]) + '</h3><ul class="blist">' + list.map(bookRow).join("") + '</ul>';
   });
+  h += konbiniHtml();
   if (typeof trainsHtml === "function") h += trainsHtml();
   if (typeof helpHtml === "function") h += helpHtml();
   return h + '</section>';
@@ -2534,6 +2546,86 @@ function renderEat(){
   document.getElementById("eatGrid").innerHTML = shown.length ? shown.map(card).join("") : '<p class="empty">No places match. Clear the search or pick All.</p>';
   document.getElementById("count").textContent = "Showing " + shown.length + " of " + all.length + " places in " + CITY_NAMES[state.city] + (state.pos ? ", nearest first" : "");
 }
+// ---------- Fun stops and convenience store hacks ----------
+// [id, city, name, Japanese, lat, lng, what it is, with the baby, best fit]
+var FUN = [
+  ["shibuya","tokyo","Shibuya Scramble Crossing","渋谷スクランブル交差点",35.659482,139.70056,"The famous all-directions crossing. Walk it once, then watch from above: the upstairs cafes and Shibuya station windows overlook it.","Busy but orderly. Carrier is easier than the pram at peak times.","Fri 19 Feb, after Omotesando (one stop or a 20 minute walk)"],
+  ["nintendotokyo","tokyo","Nintendo Tokyo and Pokemon Center Shibuya","ニンテンドートウキョウ",35.662116,139.698639,"Nintendo's flagship store on the 6th floor of Shibuya Parco, with Mario, Zelda, Animal Crossing and Japan-only goods. The Pokemon Center is on the same floor. Open 10:00 to 21:00.","Lifts in Parco. Queues for the till can be long at weekends.","Fri 19 Feb"],
+  ["donki","tokyo","Mega Don Quijote Shibuya","MEGAドン・キホーテ渋谷本店",35.660387,139.697817,"Seven floors of snacks, odd Kit Kat flavours, toys, cosmetics and souvenirs, open 24 hours. Tax-free checkout is on the 7th floor: bring passports.","Narrow aisles and crowds, so use the carrier. Quietest in the morning.","Fri 19 Feb"],
+  ["kiddyland","tokyo","Kiddy Land Harajuku","キデイランド原宿店",35.667733,139.706547,"Five floors of character toys on Omotesando: Pokemon, Sanrio, Ghibli, Snoopy, Chiikawa. Open 11:00 to 20:00.","Small lift; the ground floor is the most crowded.","Fri 19 Feb, on the Omotesando walk"],
+  ["charstreet","tokyo","Tokyo Character Street","東京キャラクターストリート",35.682034,139.768655,"About 30 character shops in a row under Tokyo Station: Pokemon, Ghibli, Kirby, Tomica, Lego, Jump. Open 10:00 to 20:30.","Flat and step-free, on basement level 1 on the Yaesu side. Busy at weekends.","Tue 23 Feb before the train, or Mon 1 Mar on arrival"],
+  ["akiba","tokyo","Akihabara Radio Kaikan","秋葉原ラジオ会館",35.697915,139.771957,"Ten floors of anime figures, trading cards and models right by Akihabara station. Open 10:00 to 20:00.","Lifts, but tight aisles. Two stops from the Ueno hotel.","Tue 2 Mar"],
+  ["uenozoo","tokyo","Ueno Zoo","上野動物園",35.716448,139.772583,"Japan's oldest zoo, inside Ueno Park: red pandas, penguins, shoebill storks and a children's area. Open 9:30 to 17:00, closed Mondays. Under-12s are free.","Pram-friendly paths and pram hire at the gate. Ten minutes' walk from the Ueno hotel.","Tue 2 Mar (closed Mon 1 Mar)"],
+  ["museum21","kanazawa","21st Century Museum","金沢21世紀美術館",36.560792,136.658825,"Round glass museum with the 'Swimming Pool' you can stand under. The free zones and lawn sculptures are fun on their own. Closed Mondays.","Flat, spacious and pram-friendly. The pool needs a same-day timed booking, made on site or on the museum website.","Wed 24 Feb, next to Kenrokuen"],
+  ["goldleaf","kanazawa","Gold leaf ice cream at Hakuichi","箔一 東山店",36.572314,136.666476,"Soft serve wrapped in a whole sheet of gold leaf, Kanazawa's signature silly treat. Seats inside.","Step-free shop in the Higashi Chaya teahouse district.","Tue 23 Feb afternoon"],
+  ["nintendokyoto","kyoto","Nintendo Kyoto","ニンテンドーキョウト",35.003527,135.768255,"Nintendo's store in its home city, on the 7th floor of Takashimaya S.C., with Kyoto-only goods and a Mario photo spot on the rooftop. Open 10:30 to 20:00.","Lifts all the way. About 10 minutes' walk from the hotel.","Any Kyoto evening"],
+  ["pokekyoto","kyoto","Pokemon Center Kyoto","ポケモンセンターキョウト",35.003417,135.758384,"Kyoto-themed Pokemon plush and pins, on the 2nd floor of the Kyoto Keizai Center at Shijo Karasuma. Open 10:00 to 20:00.","Lift access. About 8 minutes' walk from the hotel.","Any Kyoto evening"],
+  ["donkikyoto","kyoto","Don Quijote Kawaramachi","ドン・キホーテ 京都四条河原町店",35.005735,135.769043,"Four floors of snacks, souvenirs and oddities, open until 1:00.","Tight aisles: carrier. Ten minutes' walk from the hotel.","Any Kyoto evening"],
+  ["railway","kyoto","Kyoto Railway Museum","京都鉄道博物館",34.987099,135.742273,"Over 50 real trains including bullet trains and a roundhouse of steam engines, with a short steam train ride. Open 10:00 to 17:00, closed Wednesdays.","Big, flat and very pram-friendly, with a restaurant overlooking the tracks. Good for a wet or cold day.","Spare half day, or a rainy day"],
+  ["nintendomuseum","kyoto","Nintendo Museum, Uji","ニンテンドーミュージアム",34.892799,135.784166,"Every Nintendo console and toy since 1889, plus giant-controller games. Closed Tuesdays.","Tickets are sold in advance by lottery on the museum website, months ahead. Check for released dates now if you want to go. About 30 minutes south of Kyoto by train.","Sun 28 Feb pairs with Fushimi, if you get tickets"],
+  ["monkeys","kyoto","Arashiyama Monkey Park","嵐山モンキーパークいわたやま",35.011583,135.676732,"Wild macaques roam free on the hilltop; you feed them from inside a hut. Big views over Kyoto. Open 9:00 to 16:00.","A steep 20 minute climb with steps. Leave the pram at the ticket office and use the carrier.","Fri 26 Feb, Arashiyama day"],
+  ["nintendoosaka","osaka","Nintendo Osaka and Pokemon Center","ニンテンドーオオサカ",34.701789,135.496576,"On the 13th floor of Daimaru Umeda, above Osaka station, with the Pokemon Center on the same floor. Open 10:00 to 20:00.","Lifts from the station concourse.","Osaka day trip"],
+  ["ferris","osaka","Don Quijote Dotonbori and its Ferris wheel","ドン・キホーテ道頓堀店 えびすタワー",34.669241,135.502741,"A giant oval Ferris wheel bolted to the front of Don Quijote, looking down the Dotonbori canal. About 1,000 yen each, 11:00 to 22:00.","Check at the gate whether a baby in a carrier can ride.","Osaka day trip"],
+  ["kaiyukan","osaka","Osaka Aquarium Kaiyukan","海遊館",34.654518,135.428965,"One of the world's great aquariums: whale sharks in a huge central tank, otters and penguins. Allow two to three hours; book tickets online.","Pram-friendly spiral ramp all the way down. About 30 minutes from Namba.","Osaka day trip"],
+  ["deer","nara","Feed the deer at Tobihino","奈良公園 飛火野",34.681367,135.840491,"The wide lawn where Nara's deer gather. Buy deer crackers (about 200 yen) from the stalls; the deer bow for them, then get pushy.","Keep the baby up high in the carrier while feeding, and show empty hands when the crackers are gone.","Nara day trip"]
+];
+var FUN_ID = {}; FUN.forEach(function(f){ FUN_ID[f[0]] = f; });
+function funPin(f){ return coordPin([f[4], f[5]]); }
+function funCard(f){
+  return '<article class="sight fun" id="f-'+f[0]+'"><div class="sight-in"><h3>\u2605 '+esc(f[2])+'<span class="jp" lang="ja">'+esc(f[3])+'</span></h3>'+markBtns("f:"+f[0])
+    + '<p>'+esc(f[6])+'</p><p class="meta"><b>With the baby:</b> '+esc(f[7])+'</p><p class="meta"><b>Best fit:</b> '+esc(f[8])+'</p>'
+    + '<span class="links"><a class="map" href="'+funPin(f)+'" target="_blank" rel="noopener">Pin</a><a class="map nav" href="'+coordNav([f[4], f[5]])+'" target="_blank" rel="noopener">Navigate</a></span></div></article>';
+}
+function funHtml(id){
+  var rows = FUN.filter(function(f){ return f[1] === id; }); if (!rows.length) return "";
+  return '<div><p class="label">Fun stops · '+rows.length+'</p><div class="sights-grid">'+rows.map(funCard).join("")+'</div><p class="meta small">Toy shops, crossings, animals and other fun. Opening hours are from Google Maps in January 2027, so recheck before you go. There is a convenience store guide in Trip kit.</p></div>';
+}
+// [title, chain, how, tag]
+var KONBINI = [
+  {cat: "Fried chicken sandwiches", list: [
+    ["The chicken-and-egg sando", "FamilyMart", "Buy the egg sandwich and a Famichiki (boneless fried chicken from the hot case, about 230 yen). Open one triangle of the sandwich and slide the chicken in.", "The big one"],
+    ["The Famichiki bun", "FamilyMart", "FamilyMart sells a plain bun made for it (about 88 yen), next to the hot case or on the bread shelf. Chicken in, done.", ""],
+    ["French toast and maple", "FamilyMart", "Famichiki inside the ready-made French toast (about 155 yen), with maple syrup if you have some. Sweet and salty.", ""],
+    ["Pizza sandwich", "FamilyMart", "Famichiki inside the pizza-filled sandwich, for a chicken parmigiana effect.", ""],
+    ["Crispy chicken, rival egg sando", "Lawson + FamilyMart", "Lawson's crisp Pari-chiki inside FamilyMart's egg sandwich, if the two shops are side by side.", ""]
+  ]},
+  {cat: "Egg sandwich taste test", list: [
+    ["Try all three", "7-Eleven, Lawson, FamilyMart", "Each chain's egg sando is different: soft milk bread and Japanese mayo in all of them. Lawson's is the one Anthony Bourdain raved about. Buy one of each and vote.", ""]
+  ]},
+  {cat: "Drinks", list: [
+    ["Mango lassi smoothie", "7-Eleven", "Take a mango smoothie cup from the freezer (about 360 yen), pay, and blend it in the machine by the till. Pour in a Meiji R-1 yoghurt drink (about 160 yen) and stir.", ""],
+    ["Salted caramel nut latte", "7-Eleven", "Iced cafe latte topped with two spoons of vanilla ice cream, broken salted caramel sandwich cookies and mixed nuts.", ""],
+    ["Pudding in milk tea", "FamilyMart", "Tip a custard pudding (purin) into a bottle or cup of milk tea and drink it through a straw.", ""],
+    ["Frappe", "FamilyMart", "Take a frappe cup from the ice cream freezer, pay, squeeze the cup to crush the ice, then add hot milk from the coffee machine and stir.", ""],
+    ["Iced coffee, the normal way", "All three", "Take a cup of ice from the freezer, pay at the till, then put it under the coffee machine and press the button. Lawson's Machi Cafe is often rated the best coffee.", ""]
+  ]},
+  {cat: "Worth trying as they are", list: [
+    ["Onigiri", "7-Eleven", "Rice balls are 7-Eleven's strength. Try grilled salmon, tuna mayo, or cod roe (mentaiko or tarako). Pull tabs 1, 2, 3 in order to unwrap.", ""],
+    ["Karaage-kun", "Lawson", "Bite-size fried chicken nuggets in a little box, in regular, red (spicy) and cheese.", ""],
+    ["Desserts", "Lawson", "Lawson is the dessert chain: cream puffs, roll cake and cheesecake in the chilled case.", ""],
+    ["Oden and steamed buns", "All three", "February is the season. Oden is simmered radish, egg and fish cakes by the till: point at what you want. Steamed pork buns (nikuman) and pizza buns are in the glass warmer.", ""],
+    ["Curry bread", "7-Eleven", "A fried doughnut filled with curry (kare pan), from the hot case.", ""],
+    ["Spicy ramen with cheese", "Any", "Melt a slice or two of processed cheese into a cup of spicy instant ramen. Every shop has a hot water dispenser.", ""]
+  ]}
+];
+var KONBINI_SAY = [
+  ["One Famichiki, please.", "ファミチキをひとつください。", "Famichiki o hitotsu kudasai."],
+  ["Could you warm this up?", "これを温めてください。", "Kore o atatamete kudasai."],
+  ["Can I have hot water?", "お湯をいただけますか？", "Oyu o itadakemasu ka?"],
+  ["No bag, thank you.", "袋はいりません。", "Fukuro wa irimasen."]
+];
+var KONBINI_SRC = [["SoraNews24, Famichiki sandwich hacks", "https://soranews24.com/2026/04/04/two-food-hacks-take-japans-convenience-store-fried-chicken-to-amazing-new-sandwich-heights/"], ["National Geographic, konbini culture", "https://www.nationalgeographic.com/travel/article/what-is-japans-konbini-food-and-why-is-it-taking-the-internet-by-storm"], ["SoraNews24, smoothie hack", "https://soranews24.com/2025/08/16/how-to-try-the-viral-7-eleven-smoothie-hack-in-japan/"], ["SoraNews24, caramel nut latte", "https://soranews24.com/2026/10/01/7-eleven-japan-goes-viral-for-new-salted-caramel-nut-latte-hack/"], ["Fun Japan, konbini drinks", "https://www.fun-japan.jp/en/articles/14727"], ["Tabimania, FamilyMart frappe", "https://tabimaniajapan.com/culture/food-culture/how-to-make-familymarts-frappe-a-guide"]];
+function konbiniHtml(){
+  var h = '<h2 class="kit-h" id="k-konbini">Convenience store hacks</h2><p class="meta">7-Eleven, Lawson and FamilyMart are on every corner and open all night. Tick them off as you try them.</p>';
+  KONBINI.forEach(function(c){
+    h += '<h3 class="ph-cat">'+esc(c.cat)+'</h3><ul class="blist">' + c.list.map(function(k){
+      return '<li class="brow konbini"><div class="bmain"><p class="bname">'+esc(k[0])+(k[3] ? ' <span class="a11y-tag a11y-ok">'+esc(k[3])+'</span>' : '')+'</p><p class="meta small"><b>'+esc(k[1])+'</b></p><p class="meta small">'+esc(k[2])+'</p></div><div>'+markBtns("k:"+k[0])+'</div></li>';
+    }).join("") + '</ul>';
+  });
+  h += '<h3 class="ph-cat">At the till</h3><ul class="phrases">' + KONBINI_SAY.map(phraseRow).join("") + '</ul>';
+  h += '<p class="meta small">Prices are as reported in 2025 and 2026 and drift. Limited items come and go, so if one is missing, ask or improvise. Sources: ' + KONBINI_SRC.map(function(x){ return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>'; }).join(", ") + '.</p>';
+  return h;
+}
 function cityHtml(id){
   var rows = SIGHTS.filter(function(s){ return s.c === id; });
   var days = [];
@@ -2546,9 +2638,10 @@ function cityHtml(id){
   h += '<p class="sum">'+esc(CITY_NOTE[id])+'</p>';
   h += cityHotelHtml(id);
   h += nearPanel();
-  h += '<div><p class="label">Where everything is. Tap a dot for details, Pin or Navigate</p>'+mapBlock(id)+'<p class="meta small">Light dots are sights, dark dots are food. Save the map while you have Wi-Fi and it keeps working with no signal, like your Google offline maps. Pin and Navigate open the Google Maps app.</p></div>';
+  h += '<div><p class="label">Where everything is. Tap a dot for details, Pin or Navigate</p>'+mapBlock(id)+'<p class="meta small">Light dots are sights, dark dots are food, pink stars are fun stops. Save the map while you have Wi-Fi and it keeps working with no signal, like your Google offline maps. Pin and Navigate open the Google Maps app.</p></div>';
   h += '<div><p class="label">Your days here. Tap one for the suggested plan</p><div class="strip">'+days.join("")+'</div></div>';
   h += '<div><p class="label">What to see · '+rows.length+' sights</p><div class="sights-grid">'+rows.map(sightCard).join("")+'</div></div>';
+  h += funHtml(id);
   h += '<div><p class="label">Where to eat</p><div class="eatbar"><div class="chips" id="typeChips" role="group" aria-label="Seating"></div>'
     + '<div class="qrow"><input id="q" type="search" placeholder="Search by name, dish or day, e.g. udon or Sat 27" aria-label="Search places to eat"><button type="button" class="chip" id="favOnly" aria-pressed="'+state.favOnly+'">\u2665 Favourites</button></div><p class="count" id="count"></p></div>'
     + '<div class="grid" id="eatGrid"></div></div>';
