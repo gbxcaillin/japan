@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.hotel-ic { background: none; border: 0; }
+.hotel-ic span { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 6px; background: #c98a00; color: #fff; border: 2px solid #fff; font: 700 17px/1 var(--body); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.leaflet-tooltip.hotellab { border-color: #c98a00; }
+</style>
 <title>Japan Day by Day</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1a5c4a">
@@ -518,7 +521,7 @@ var DAYS = [
 {d:"17",m:"Feb",w:"Wed",c:"tokyo",art:"tokyo",title:"Land in Tokyo",sum:"Nothing booked. Get to the hotel, stretch your legs and eat something easy.",sights:[],videos:[],
  combos:[
   {k:"Easy",name:"Soft landing",steps:[
-   ["Afternoon","Check in around Ginza or Tsukiji and let the baby reset.",[]],
+   ["Afternoon","Check in at Section L Tsukiji, beside the outer market, and let the baby reset.",[]],
    ["16:30","Short walk along Ginza's main street to get some daylight.",[]],
    ["17:30","Pick up bento, sushi and sweets from the basement food hall and eat in the room.",["p:Ginza Mitsukoshi food hall"]]]},
   {k:"Food-led",name:"If you still have energy",steps:[
@@ -568,52 +571,81 @@ var DAYS = [
    ["13:30","Walk north through Nezu's backstreets while the baby naps.",[]],
    ["15:30","Snacks on the lane, then the view from the steps as the light goes.",["s:yanaka","p:Himitsudo"]]]}],
  room:"Private-room swap: Saturday lunch at Tsukiji Jisaku, the riverside garden restaurant."},
-{d:"21",m:"Feb",w:"Sun",c:"kanazawa",art:"shinkansen",title:"Bullet train to Kanazawa",sum:"About two and a half to three hours by train, then a teahouse street at dusk and oden for dinner.",sights:["tokyostation","higashi"],videos:["v_shinkansen"],
+{d:"21",m:"Feb",w:"Sun",c:"tokyo",art:"plum",title:"Shinjuku Gyoen",sum:"The trip's easiest garden for the pram, with early plum blossom and a warm greenhouse, then dipping ramen nearby.",sights:["gyoen"],videos:[],
+ combos:[
+  {k:"Food-led",name:"Garden and dipping ramen",steps:[
+   ["9:30","Garden loop with the pram when it opens: plum, early cherry and the greenhouse.",["s:gyoen"]],
+   ["11:15","Take turns at the dipping ramen counter, ten minutes' walk away.",["p:Fuunji"]],
+   ["13:00","Back to the hotel for a nap.",[]],
+   ["17:00","Conger eel on rice in Nihonbashi, a short taxi from the hotel.",["p:Nihonbashi Tamai"]]]},
+  {k:"Walk-led",name:"The long garden loop",steps:[
+   ["9:30","The full loop: Japanese garden, French garden and the open lawns. Allow two hours.",["s:gyoen"]],
+   ["12:00","Cutlet lunch together, with high chairs and a changing room, 25 minutes' walk or a short taxi away.",["p:Maisen Aoyama"]],
+   ["14:00","Home for a nap, then an easy evening near the hotel.",[]]]}],
+ room:"Shinjuku Gyoen is usually closed on Mondays, so Sunday is the day for it. Private-room swap: Sunday lunch at Tsukiji Jisaku."},
+{d:"22",m:"Feb",w:"Mon",c:"tokyo",art:"tokyo",title:"An easy day near the hotel",sum:"A slower day before the train: the market once more, a Nihonbashi lunch, bags sent ahead and an early night.",sights:["tsukiji","hamarikyu"],videos:[],
+ combos:[
+  {k:"Food-led",name:"Market, tempura, sukiyaki",steps:[
+   ["9:00","Second pass at the outer market for anything you missed.",["s:tsukiji"]],
+   ["10:30","Take turns in the queue for the tempura rice bowl, or sit together for conger eel.",["p:Kaneko Hannosuke","p:Nihonbashi Tamai"]],
+   ["13:00","Nap and pack. Ask the front desk to send big bags to the Kanazawa hotel so they arrive by the 23rd.",[]],
+   ["16:30","Ginza food hall for tomorrow's train snacks.",["p:Ginza Mitsukoshi food hall"]],
+   ["18:00","Sukiyaki cooked for you in a private room.",["p:Nihonbashi Iseju"]]]},
+  {k:"Easy",name:"Garden and a quiet afternoon",steps:[
+   ["9:00","Back to the shogun's garden, or a first visit if Thursday was wet.",["s:hamarikyu"]],
+   ["11:30","Take turns at ramen in Ginza: clam broth or creamy chicken.",["p:Mugi to Olive","p:Ginza Kagari"]],
+   ["13:00","Nap, laundry and packing. Send big bags ahead from the front desk.",[]],
+   ["17:30","Food hall dinner in the room.",["p:Ginza Mitsukoshi food hall"]]]}],
+ room:"Private-room swap: eel lunch at Unagi no Miyau, which is open on Mondays."},
+{d:"23",m:"Feb",w:"Tue",c:"kanazawa",art:"shinkansen",title:"Bullet train to Kanazawa",sum:"A public holiday, so book seats the day they go on sale, 23 Jan. About two and a half hours by train, then a teahouse street at dusk and oden for dinner.",sights:["tokyostation","higashi"],videos:["v_shinkansen"],
  combos:[
   {k:"Food-led",name:"Sushi, sweets, oden",steps:[
    ["10:00","Choose bento from the food floors, then five minutes at the red-brick station front.",["p:Daimaru Tokyo food floors","s:tokyostation"]],
    ["10:30","Hokuriku bullet train to Kanazawa. Forward your big bags the day before.",[]],
-   ["14:00","Drop bags near the market and have a late conveyor sushi lunch. It runs until 16:30.",["p:Mori Mori Sushi"]],
+   ["14:00","Drop bags at Tokyu Stay Kanazawa, five minutes from the market, and have a late conveyor sushi lunch. It runs until 16:30.",["p:Mori Mori Sushi"]],
    ["15:30","Teahouse street, with fresh sweets and matcha in a tatami room.",["s:higashi","p:Kureha"]],
-   ["18:00","Kanazawa oden. It is shut on Mondays, so tonight is the night.",["p:Akadama Honten"]]]},
+   ["18:00","Kanazawa oden at the old house in Katamachi.",["p:Akadama Honten"]]]},
   {k:"Easy",name:"Slower version",steps:[
    ["10:30","Eat the bento on the train and skip the late lunch.",["p:Daimaru Tokyo food floors"]],
    ["14:30","Check in and rest.",[]],
    ["16:00","Teahouse street at dusk.",["s:higashi"]],
    ["17:30","Seafood dinner inside the market, where babies and prams are welcome.",["p:Omicho Shokudo"]]]}],
  room:"Private-room swap: a seafood izakaya course at Genzaemon."},
-{d:"22",m:"Feb",w:"Mon",c:"kanazawa",art:"kenrokuen",title:"Omicho Market and Kenrokuen",sum:"Seafood breakfast, a walk through the castle park to one of Japan's great gardens, and the second oden house.",sights:["omicho","castle","kenrokuen","nagamachi"],videos:["v_kenrokuen","v_snow"],
+{d:"24",m:"Feb",w:"Wed",c:"kanazawa",art:"kenrokuen",title:"Omicho Market and Kenrokuen",sum:"Seafood breakfast, the castle park and one of Japan's great gardens. Many of Kanazawa's sushi bars and tea rooms close on Wednesdays, so this plan uses the ones that stay open.",sights:["omicho","castle","kenrokuen","nagamachi"],videos:["v_kenrokuen","v_snow"],
  combos:[
-  {k:"Food-led",name:"Bowl, garden, sushi",steps:[
+  {k:"Food-led",name:"Bowl, garden, blackthroat",steps:[
    ["7:30","Take turns at the ten-seat seafood bowl counter. It opens at 7:00.",["p:Iki-iki Tei","s:omicho"]],
    ["9:00","Walk through the castle park.",["s:castle"]],
    ["9:45","Garden loop: rope-cone pines and the two-legged stone lantern.",["s:kenrokuen"]],
-   ["12:00","Sushi lunch. Otome if you booked it, or take turns at Daikoku by the market.",["p:Otome Sushi","p:Daikoku Sushi"]],
-   ["14:00","Arrowroot noodles and matcha.",["p:Tsubomi"]],
+   ["12:00","Sushi lunch together by the market. Order the blackthroat seaperch.",["p:Yamasan Sushi"]],
+   ["13:30","Back to the hotel for a nap.",[]],
    ["18:00","Oden, booked ahead.",["p:Oden Takasago"]]]},
   {k:"Walk-led",name:"Castle, garden, samurai lanes",steps:[
    ["8:30","Market graze and a crab croquette.",["s:omicho","p:Omicho Croquette"]],
    ["9:15","Castle park.",["s:castle"]],
    ["10:00","Full garden loop.",["s:kenrokuen"]],
    ["11:45","Samurai district lanes and canals.",["s:nagamachi"]],
-   ["12:45","Sweets stop on the way back.",["p:Tsubomi"]],
-   ["13:45","Late seafood lunch together. Lunch service runs to 15:00.",["p:Omicho Shokudo"]],
+   ["13:30","Late seafood lunch together. Lunch service runs to 15:00.",["p:Omicho Shokudo"]],
    ["18:00","Seafood izakaya, booked ahead.",["p:Itaru Honten"]]]}],
- room:"Private-room swap: kaiseki lunch at Kanazawa Chaya, or dinner at Tsubajin. The contemporary art museum is usually closed on Mondays."},
-{d:"23",m:"Feb",w:"Tue",c:"kyoto",art:"kyoto",title:"Train to Kyoto and Nishiki Market",sum:"A public holiday, so reserve train seats early. Bullet train to Tsuruga, down two floors to the Thunderbird (book the 13 or 15 minute connection with the pram), and you are in Kyoto after lunch.",sights:["nishiki","kamo","shirakawa"],videos:[],
+ room:"Closed on Wednesdays: Otome, Daikoku, Tsubomi, Kureha, Genzaemon and Shogyotei. Private-room swap: kaiseki lunch at Kanazawa Chaya, or dinner at Tsubajin."},
+{d:"25",m:"Feb",w:"Thu",c:"kyoto",art:"kyoto",art2:"plum",title:"Train to Kyoto and the Tenjin market",sum:"Bullet train to Tsuruga, down two floors to the Thunderbird, and you are in Kyoto around lunch. It is the 25th, the monthly market day at Kitano Tenmangu, with the plum grove near its best.",sights:["kitano","kamishichiken","nishiki","kamo"],videos:[],
  combos:[
-  {k:"Food-led",name:"Market and gyoza",steps:[
-   ["9:00","Seafood bowl breakfast at a tatami table. Confirm it opens on the holiday.",["p:Yamasan Sushi"]],
-   ["10:30","Train to Kyoto, a bit over two hours with one change.",[]],
+  {k:"Walk-led",name:"Early train, market afternoon",steps:[
+   ["8:00","Last market graze and a crab croquette, then a taxi to the station.",["s:omicho","p:Omicho Croquette"]],
+   ["9:30","Train to Kyoto, a bit over two hours with one change. Book the 13 or 15 minute connection at Tsuruga.",[]],
+   ["12:00","Check in at RESI STAY's counter by Kyoto Station, leave the bags, then a taxi to the shrine, about 20 minutes.",[]],
+   ["12:45","Thick-noodle udon if it hasn't sold out, then the market stalls and the plum grove. Stalls start packing up mid-afternoon.",["p:Tawaraya","s:kitano"]],
+   ["15:00","Teahouse lane, then a taxi to the hotel.",["s:kamishichiken"]],
+   ["17:30","Kyoto-style Chinese in the geisha district, booked ahead, or gyoza downtown.",["p:Itosen","p:Gyoza Ryosho"]]]},
+  {k:"Food-led",name:"Slower start, Nishiki evening",steps:[
+   ["9:00","Seafood bowl breakfast at a tatami table by the market.",["p:Yamasan Sushi"]],
+   ["11:00","Train to Kyoto.",[]],
+   ["14:30","Check in. The hotel is a few minutes from Nishiki Market.",[]],
    ["15:00","Market graze. Get the rolled omelette before the shop shuts at 17:00.",["s:nishiki","p:Miki Keiran"]],
    ["16:30","Riverbank stroll.",["s:kamo"]],
-   ["18:00","Gyoza at a table, or take turns at dashi ramen.",["p:Gyoza Ryosho","p:Menya Inoichi"]]]},
-  {k:"Walk-led",name:"Canal at dusk",steps:[
-   ["11:00","Oden and local dishes inside the station when it opens, then a midday train.",["p:Kuroyuri"]],
-   ["15:30","Quick market pass for snacks.",["s:nishiki"]],
-   ["16:30","Walk the river north, then cross to the willow canal as the lanterns come on.",["s:kamo","s:shirakawa"]],
-   ["18:00","Wagyu grill in a private room, three minutes from Shijo.",["p:Yakiniku Yazawa"]]]}]},
-{d:"24",m:"Feb",w:"Wed",c:"kyoto",art:"bamboo",title:"Arashiyama",sum:"Go early. The bamboo grove is a different place at 8:30, and the best eel lunch of the trip is opposite the temple.",sights:["bamboo","tenryuji","togetsukyo","toriimoto"],videos:[],
+   ["18:00","Gyoza at a table, or take turns at dashi ramen.",["p:Gyoza Ryosho","p:Menya Inoichi"]]]}],
+ room:"Toyouke Chaya is usually closed on Thursdays. RESI STAY check-in is usually at their counter near Kyoto Station, with a shuttle to the building: check the booking email."},
+{d:"26",m:"Feb",w:"Fri",c:"kyoto",art:"bamboo",title:"Arashiyama",sum:"Go early. The bamboo grove is a different place at 8:30, and the best eel lunch of the trip is opposite the temple.",sights:["bamboo","tenryuji","togetsukyo","toriimoto"],videos:[],
  combos:[
   {k:"Food-led",name:"Bamboo, garden, eel",steps:[
    ["8:30","Bamboo grove before the crowds.",["s:bamboo"]],
@@ -628,38 +660,7 @@ var DAYS = [
    ["10:30","Tea and dumplings at the top of the street.",["p:Hiranoya"]],
    ["12:30","Walk back down for a later eel lunch booking.",["p:Unagi-ya Hirokawa"]],
    ["14:00","Temple garden, then the bridge and river.",["s:tenryuji","s:togetsukyo"]]]}],
- room:"Evening: Tuzuri for dinner (book), or take turns at a ramen counter. Several private-room places close on Wednesdays."},
-{d:"25",m:"Feb",w:"Thu",c:"kyoto",art:"plum",title:"Plum blossom and the Tenjin market",sum:"The day the trip is built around. The monthly market falls on the 25th, right as the plum grove peaks.",sights:["kitano","kamishichiken","kamo"],videos:[],
- combos:[
-  {k:"Food-led",name:"Stalls, tofu, Kyoto-Chinese",steps:[
-   ["9:30","Eat your way through the market stalls. Use the carrier.",["s:kitano"]],
-   ["10:30","Plum grove.",["s:kitano"]],
-   ["11:00","Tofu-skin or wheat-gluten rice bowl facing the shrine. Phone ahead to confirm it opens.",["p:Toyouke Chaya"]],
-   ["13:00","Teahouse lane, then back for a nap.",["s:kamishichiken"]],
-   ["17:30","Return for Kyoto-style Chinese in the geisha district, booked ahead.",["p:Itosen"]]]},
-  {k:"Walk-led",name:"Market, mochi, river",steps:[
-   ["9:00","Market early, then the plum grove.",["s:kitano"]],
-   ["11:00","Thick-noodle udon before it sells out around 13:00.",["p:Tawaraya"]],
-   ["12:30","Teahouse lane.",["s:kamishichiken"]],
-   ["13:30","Bus east for the original bean mochi, then walk the river south toward the hotel.",["p:Demachi Futaba","s:kamo"]],
-   ["18:00","Izakaya dinner downtown, booked ahead.",["p:Tuzuri"]]]}]},
-{d:"26",m:"Feb",w:"Fri",c:"osaka",art:"osaka",art2:"nara",title:"Day trip: Osaka or Nara",sum:"Pick one. Osaka is the stronger food day and Nara the gentler walk. Both are under an hour from Kyoto.",sights:["dotonbori","shinsekai","osakacastle","narapark","todaiji","kasuga","naramachi"],videos:["v_takoyaki","v_nara"],
- combos:[
-  {k:"Food-led",name:"Osaka",steps:[
-   ["10:00","Train to Osaka, then the subway to Namba.",[]],
-   ["10:45","Beef and egg broth with egg on rice. Go early, it shuts at 14:30.",["p:Chitose"]],
-   ["11:45","Canal walk with octopus balls and hot pork buns in hand.",["s:dotonbori","p:Takoyaki Wanaka","p:551 Horai"]],
-   ["12:45","Okonomiyaki at a booked table, or udon on tatami.",["p:Ajinoya","p:Dotonbori Imai"]],
-   ["14:30","Either take turns at fried skewers under the tower, or a pram walk through the castle plum grove.",["s:shinsekai","p:Yaekatsu","s:osakacastle"]],
-   ["17:00","Train back to Kyoto.",[]]]},
-  {k:"Walk-led",name:"Nara",steps:[
-   ["9:30","Kintetsu train to Nara, about 45 minutes.",[]],
-   ["10:15","Fresh-pounded mugwort mochi, eaten warm.",["p:Nakatanidou"]],
-   ["10:45","Old merchant lanes.",["s:naramachi"]],
-   ["11:30","Heirloom vegetable lunch in a tatami room. Reservation only.",["p:Awa Naramachi"]],
-   ["13:15","Deer park while the baby naps, then the Great Buddha.",["s:narapark","s:todaiji"]],
-   ["15:00","Lantern path to the shrine, with rice porridge or tea until 16:00.",["s:kasuga","p:Kasuga Ninaijaya"]],
-   ["16:30","Persimmon-leaf sushi box for the train.",["p:Tanaka"]]]}]},
+ room:"Evening: Tuzuri for dinner (book), or take turns at a ramen counter. Rather do Osaka or Nara? Swap this day for the day trip: their tabs have the stops, and the train card is in Trip kit."},
 {d:"27",m:"Feb",w:"Sat",c:"kyoto",art:"path",title:"Philosopher's Path and Nanzen-ji",sum:"The flattest, loveliest walk in Kyoto, with the highest-rated family-friendly lunch of the trip at the end of it.",sights:["ginkakuji","philosopher","nanzenji","heian","yasaka"],videos:[],
  combos:[
   {k:"Food-led",name:"Walk to the udon",steps:[
@@ -693,34 +694,35 @@ var DAYS = [
    ["13:00","Canal paths and the brewery museum.",["s:sakedistrict"]],
    ["14:30","Fresh tofu and a sake flight.",["p:Tsuki no Kurabito"]]]}],
  room:"Evening: Tuzuri is closed on Sundays. Use Yakiniku Yazawa or the Daimaru food hall."},
-{d:"1",m:"Mar",w:"Mon",c:"tokyo",art:"fuji",title:"Bullet train back to Tokyo",sum:"Two and a quarter hours. Book window seat E on the two-seat side for Mount Fuji, about 45 minutes before Tokyo.",sights:["nishiki","tokyostation"],videos:[],
+{d:"1",m:"Mar",w:"Mon",c:"tokyo",art:"fuji",title:"Bullet train back to Tokyo",sum:"Two and a quarter hours. Book window seat E for Mount Fuji, about 45 minutes before Tokyo. Tonight's hotel faces the pond in Ueno Park.",sights:["nishiki","ueno"],videos:[],
  combos:[
   {k:"Easy",name:"Last Kyoto bites, then Fuji",steps:[
-   ["9:00","Final pass through the market for the omelette.",["s:nishiki","p:Miki Keiran"]],
+   ["9:00","Final pass through the market for the omelette, a few minutes from the hotel.",["s:nishiki","p:Miki Keiran"]],
    ["10:00","Train bento and bean mochi from the food hall when it opens.",["p:Daimaru Kyoto food hall"]],
    ["11:00","Bullet train to Tokyo.",[]],
-   ["13:30","Arrive and check in near Tokyo Station or Ginza.",["s:tokyostation"]],
-   ["17:00","Conger eel on rice, or tempura on rice, both in Nihonbashi.",["p:Nihonbashi Tamai","p:Kaneko Hannosuke"]]]}],
- room:"Private-room swap: sukiyaki at Nihonbashi Iseju or eel at Unagi no Miyau. Shinjuku Gyoen is usually closed on Mondays."},
-{d:"2",m:"Mar",w:"Tue",c:"tokyo",art:"sensoji",title:"Asakusa or Shinjuku Gyoen",sum:"One last full day. Temple and soba for the eater, or the trip's easiest garden for the walker.",sights:["sensoji","gyoen"],videos:[],
+   ["13:30","Yamanote line to Okachimachi, or a taxi, and check in at &Here Tokyo Ueno.",[]],
+   ["15:30","Pond walk in Ueno Park, across the road.",["s:ueno"]],
+   ["17:00","Cutlet dinner at Isen, about five minutes' walk from the hotel.",["p:Isen Honten"]]]}]},
+{d:"2",m:"Mar",w:"Tue",c:"tokyo",art:"sensoji",title:"Asakusa and a last night out",sum:"One last full day, all close to the Ueno hotel: temple and soba in the morning, gifts in the afternoon, a farewell dinner.",sights:["sensoji","ueno","yushima"],videos:[],
  combos:[
   {k:"Food-led",name:"Asakusa",steps:[
-   ["9:30","Through the Thunder Gate and up the snack street to the temple.",["s:sensoji"]],
+   ["9:30","Ginza line from Ueno to Asakusa, then through the Thunder Gate and up the snack street to the temple.",["s:sensoji"]],
    ["11:00","Edo-style soba when it opens.",["p:Namiki Yabu Soba"]],
    ["12:30","Pram-nap walk along the river park.",[]],
-   ["15:00","Last food hall run for gifts.",["p:Ginza Mitsukoshi food hall"]],
+   ["15:00","Last food hall run for gifts, straight down the Ginza line.",["p:Ginza Mitsukoshi food hall"]],
    ["18:00","Farewell wagyu in a private room.",["p:Ginza Chikamitsu"]]]},
-  {k:"Walk-led",name:"Shinjuku Gyoen",steps:[
-   ["9:30","Garden loop with the pram: early cherry, plum and the greenhouse.",["s:gyoen"]],
-   ["11:15","Take turns at dipping ramen, ten minutes' walk away.",["p:Fuunji"]],
-   ["13:00","Nap, then last shopping.",[]],
-   ["17:00","Conger eel on rice in Nihonbashi.",["p:Nihonbashi Tamai"]]]}]},
+  {k:"Walk-led",name:"Park, plum, temple",steps:[
+   ["9:00","Early loop of Ueno Park and the pond.",["s:ueno"]],
+   ["10:00","Plum blossom at Yushima Tenjin, about ten minutes' walk.",["s:yushima"]],
+   ["11:00","Take turns at cutlets at Ponta Honke.",["p:Ponta Honke"]],
+   ["13:00","Nap, then the temple in the afternoon light.",["s:sensoji"]],
+   ["17:00","Udon and small plates on tatami in Nezu.",["p:Nezu Kamachiku"]]]}]},
 {d:"3",m:"Mar",w:"Wed",c:"tokyo",art:"plane",title:"Fly home",sum:"Keep it simple and leave more time than you think you need.",sights:[],videos:[],
  combos:[
   {k:"Easy",name:"Out the door",steps:[
-   ["Morning","Send any forwarded bags to the airport the day before.",[]],
-   ["10:00","Bento and sweets for the flight when the food hall opens.",["p:Ginza Mitsukoshi food hall"]],
-   ["Then","Train or taxi to the airport.",[]]]}]}
+   ["Day before","Send big bags to the airport from the front desk.",[]],
+   ["Morning","Bento and sweets for the flight from the food shops inside Ueno station.",[]],
+   ["Then","Train via Hamamatsucho and the monorail, about 40 minutes, or a taxi booked the day before.",[]]]}]}
 ];
 
 var TYPES = [
@@ -742,55 +744,55 @@ var P = [
 {c:"tokyo",n:"Mizuho",j:"瑞穂",q:"瑞穂 原宿 豆大福",d:"Fri 19 · Harajuku",o:"Bean daifuku",s:"3.79",a:"Top-100 sweets",x:"Sun, Mon",t:"takeaway",m:"Opens 9:00 and sells out. Cash.",u:T+"en/tokyo/A1306/A130601/13001154/"},
 {c:"tokyo",n:"Tamawarai",j:"玉笑",q:"玉笑 原宿 蕎麦",d:"Fri 19 · Harajuku",o:"Soba",s:"3.90",a:"Tabelog Bronze",x:"Sun to Tue",t:"turns",m:"Not suitable for young children, so strictly one at a time. Cash.",u:T+"en/tokyo/A1306/A130601/13129390/"},
 {c:"tokyo",n:"Nezu Kamachiku",j:"根津 釜竹",q:"根津 釜竹",d:"Sat 20 · Nezu",o:"Kama-age udon and small plates",s:"3.65",a:"Top-100 udon",x:"Confirm",t:"together",m:"Tatami tables, babies and prams welcome. Lunch is walk-in from 11:30.",u:T+"en/tokyo/A1311/A131106/13020252"},
-{c:"tokyo",n:"Isen Honten",j:"井泉 本店",q:"井泉 本店 湯島",d:"Sat 20 · Yushima",o:"Fillet cutlet, cutlet sandwich",s:"3.53",a:"Top-100 tonkatsu",x:"Wed",t:"together",m:"Counter, tables and tatami. Cash.",u:T+"en/tokyo/A1311/A131101/13003619/"},
-{c:"tokyo",n:"Ponta Honke",j:"ぽん多本家",q:"ぽん多本家 上野",d:"Sat 20 · Ueno",o:"Cutlet",s:"3.77",x:"Not checked",t:"turns",m:"No preschool children admitted, so one at a time only.",u:T+"en/tokyo/A1311/A131101/13003587/"},
+{c:"tokyo",n:"Isen Honten",j:"井泉 本店",q:"井泉 本店 湯島",d:"Sat 20 or Mon 1 Mar · Yushima, near the Ueno hotel",o:"Fillet cutlet, cutlet sandwich",s:"3.53",a:"Top-100 tonkatsu",x:"Wed",t:"together",m:"Counter, tables and tatami. Cash.",u:T+"en/tokyo/A1311/A131101/13003619/"},
+{c:"tokyo",n:"Ponta Honke",j:"ぽん多本家",q:"ぽん多本家 上野",d:"Sat 20 or Tue 2 Mar · Ueno",o:"Cutlet",s:"3.77",x:"Not checked",t:"turns",m:"No preschool children admitted, so one at a time only.",u:T+"en/tokyo/A1311/A131101/13003587/"},
 {c:"tokyo",n:"Himitsudo",j:"ひみつ堂",q:"ひみつ堂 谷中",d:"Sat 20 · Yanaka",o:"Shaved ice",s:"3.77",a:"Top-100 sweets",x:"Not checked",t:"turns",m:"Counter seats. Children welcome. Cash.",u:T+"en/tokyo/A1311/A131106/13126796/"},
 {c:"tokyo",n:"Niku no Suzuki",j:"肉のすずき",q:"肉のすずき 谷中銀座",d:"Sat 20 · Yanaka",o:"Fried mince cutlet",s:"3.29",x:"Mon, Tue",t:"takeaway",m:"Fine in passing, not a destination.",u:T+"tokyo/A1311/A131106/13277794/"},
-{c:"tokyo",n:"Nihonbashi Tamai",j:"日本橋 玉ゐ 本店",q:"日本橋 玉ゐ 本店",d:"Mon 1 or Tue 2 Mar · Nihonbashi",o:"Conger eel on rice",s:"3.60",x:"None",t:"together",m:"Lunch is a queue, dinner bookable.",u:T+"en/tokyo/A1302/A130202/13019904/"},
-{c:"tokyo",n:"Kaneko Hannosuke",j:"金子半之助 本店",q:"金子半之助 本店 日本橋",d:"Mon 1 or Tue 2 Mar · Nihonbashi",o:"Tempura on rice",s:"3.51",x:"Not checked",t:"together",m:"A few tables, or takeaway bento. Queue.",u:T+"en/tokyo/A1302/A130202/13118694/"},
-{c:"tokyo",n:"Daimaru Tokyo food floors",j:"大丸東京店",q:"大丸東京店",d:"Mon 1 Mar · Tokyo Station",o:"Bento street on B1",s:"",x:"None",t:"takeaway",m:"Good on arrival from Kyoto."},
+{c:"tokyo",n:"Nihonbashi Tamai",j:"日本橋 玉ゐ 本店",q:"日本橋 玉ゐ 本店",d:"Sun 21 or Mon 22 · Nihonbashi",o:"Conger eel on rice",s:"3.60",x:"None",t:"together",m:"Lunch is a queue, dinner bookable.",u:T+"en/tokyo/A1302/A130202/13019904/"},
+{c:"tokyo",n:"Kaneko Hannosuke",j:"金子半之助 本店",q:"金子半之助 本店 日本橋",d:"Mon 22 · Nihonbashi",o:"Tempura on rice",s:"3.51",x:"Not checked",t:"together",m:"A few tables, or takeaway bento. Queue.",u:T+"en/tokyo/A1302/A130202/13118694/"},
+{c:"tokyo",n:"Daimaru Tokyo food floors",j:"大丸東京店",q:"大丸東京店",d:"Tue 23 · Tokyo Station",o:"Bento street on B1",s:"",x:"None",t:"takeaway",m:"Good on arrival from Kyoto."},
 {c:"tokyo",n:"Namiki Yabu Soba",j:"並木藪蕎麦",q:"並木藪蕎麦 浅草",d:"Tue 2 Mar · Asakusa",o:"Edo-style soba",s:"3.66",a:"Top-100 soba",x:"Wed, Thu",t:"together",m:"Tables and tatami, queue.",u:T+"en/tokyo/A1311/A131102/13003650/"},
-{c:"tokyo",n:"Fuunji",j:"風雲児 新宿本店",q:"風雲児 新宿本店",d:"Tue 2 Mar · Shinjuku",o:"Dipping ramen",s:"3.76",a:"Top-100 ramen",x:"None",t:"turns",m:"15 counter seats in a basement, queue.",u:T+"en/tokyo/A1304/A130401/13044091/"},
+{c:"tokyo",n:"Fuunji",j:"風雲児 新宿本店",q:"風雲児 新宿本店",d:"Sun 21 · Shinjuku",o:"Dipping ramen",s:"3.76",a:"Top-100 ramen",x:"None",t:"turns",m:"15 counter seats in a basement, queue.",u:T+"en/tokyo/A1304/A130401/13044091/"},
 {c:"tokyo",n:"Ginza Kitcho",j:"銀座 吉兆",q:"銀座吉兆 銀座2丁目",d:"Any day · Ginza",o:"Kaiseki. Lunch sets are the value pick",s:"3.57",x:"Open daily",t:"room",p:"Lunch sets 6,600 or 8,800 yen. Dinner 40,000+. Families pay a flat 11,000 for the room.",m:"Rooms for two. Prams allowed, changing table. 03-3535-1177",u:T+"tokyo/A1301/A130101/13200923/"},
 {c:"tokyo",n:"Ginza Chikamitsu",j:"銀座 ちかみつ 六丁目",q:"銀座 ちかみつ 六丁目",d:"Any day · Ginza",o:"Wagyu grilled at the table",s:"3.70",a:"Top-100 yakiniku",x:"Open daily",t:"room",p:"Lunch from 7,000 yen. Dinner 10,000 to 20,000. No room charge.",m:"Every table is an enclosed room. Kids' plate. 03-6264-2917",u:T+"tokyo/A1301/A130101/13259532/"},
 {c:"tokyo",n:"Tsukiji Jisaku",j:"つきじ治作",q:"つきじ治作",d:"Lunch on Sat 20 or Sun 21 only · Tsukiji",o:"Chicken hotpot within a kaiseki course, in a riverside garden",s:"3.51",x:"Irregular",t:"room",p:"Lunch 15,000+ yen. Dinner 30,000+. Room charge from 12,000.",m:"Every party gets its own tatami room. Prams allowed. 03-3541-2391",u:T+"tokyo/A1313/A131301/13002307/"},
 {c:"tokyo",n:"Chisou Kouryu",j:"馳創吼龍",q:"馳創吼龍 銀座",d:"Lunch only with a baby · Ginza",o:"Small chef-led seasonal courses",s:"3.62",a:"Top-100 Japanese",x:"Irregular",t:"room",p:"Lunch 5,000 to 6,000 yen. No room charge.",m:"Enclosed rooms from two people. 03-6876-3389",u:T+"tokyo/A1301/A130101/13225838/"},
-{c:"tokyo",n:"Unagi no Miyau",j:"銀座うなぎノ宮宇",q:"銀座うなぎノ宮宇",d:"Thu 18, Fri 19, Mon 1 or Tue 2 · Ginza",o:"Eel courses",s:"3.53",x:"Sat, Sun",t:"room",p:"Lunch 6,000 to 8,000 yen. Dinner 10,000 to 15,000.",m:"Rooms for two. 03-6264-0828",u:T+"tokyo/A1301/A130101/13304052/"},
-{c:"tokyo",n:"Nihonbashi Iseju",j:"日本橋 伊勢重",q:"伊勢重 日本橋小伝馬町",d:"Mon 1 or Tue 2 Mar · Nihonbashi",o:"Sukiyaki",s:"3.55",a:"Top-100 sukiyaki",x:"Sun, holidays",t:"room",p:"Lunch 3,000 to 4,000 yen. Dinner 8,000 to 10,000.",m:"All rooms private, tatami. Infants not explicitly listed, so phone first. Stairs, pram stays at the door.",u:T+"tokyo/A1302/A130204/13008056/"},
+{c:"tokyo",n:"Unagi no Miyau",j:"銀座うなぎノ宮宇",q:"銀座うなぎノ宮宇",d:"Thu 18, Fri 19 or Mon 22 · Ginza",o:"Eel courses",s:"3.53",x:"Sat, Sun",t:"room",p:"Lunch 6,000 to 8,000 yen. Dinner 10,000 to 15,000.",m:"Rooms for two. 03-6264-0828",u:T+"tokyo/A1301/A130101/13304052/"},
+{c:"tokyo",n:"Nihonbashi Iseju",j:"日本橋 伊勢重",q:"伊勢重 日本橋小伝馬町",d:"Mon 22 · Nihonbashi",o:"Sukiyaki",s:"3.55",a:"Top-100 sukiyaki",x:"Sun, holidays",t:"room",p:"Lunch 3,000 to 4,000 yen. Dinner 8,000 to 10,000.",m:"All rooms private, tatami. Infants not explicitly listed, so phone first. Stairs, pram stays at the door.",u:T+"tokyo/A1302/A130204/13008056/"},
 // ---------- KANAZAWA ----------
-{c:"kanazawa",n:"Kureha",j:"久連波",q:"久連波 金沢 東山",d:"Sun 21 afternoon · Higashi Chaya",o:"Fresh sweets with matcha",s:"3.60",a:"Top-100 cafe",x:"Wed",t:"together",m:"Tables downstairs, tatami upstairs.",u:T+"ishikawa/A1701/A170101/17000663/"},
-{c:"kanazawa",n:"Akadama Honten",j:"赤玉 本店",q:"赤玉 本店 金沢 片町",d:"Sun 21 dinner · Katamachi",o:"Kanazawa oden, six-piece set",s:"3.49",x:"Mon",t:"together",m:"Two floors with tatami, bookable.",u:T+"ishikawa/A1701/A170101/17000401/"},
+{c:"kanazawa",n:"Kureha",j:"久連波",q:"久連波 金沢 東山",d:"Tue 23 afternoon · Higashi Chaya",o:"Fresh sweets with matcha",s:"3.60",a:"Top-100 cafe",x:"Wed",t:"together",m:"Tables downstairs, tatami upstairs.",u:T+"ishikawa/A1701/A170101/17000663/"},
+{c:"kanazawa",n:"Akadama Honten",j:"赤玉 本店",q:"赤玉 本店 金沢 片町",d:"Tue 23 dinner · Katamachi",o:"Kanazawa oden, six-piece set",s:"3.49",x:"Mon",t:"together",m:"Two floors with tatami, bookable.",u:T+"ishikawa/A1701/A170101/17000401/"},
 {c:"kanazawa",n:"Omicho Shokudo",j:"近江町食堂",q:"近江町食堂 金沢",d:"Any dinner · Omicho Market",o:"Seafood sets",s:"3.47",x:"New Year only",t:"together",m:"Babies and prams explicitly welcome. Easiest dinner near the hotel.",u:T+"ishikawa/A1701/A170101/17000046/"},
-{c:"kanazawa",n:"Iki-iki Tei",j:"いきいき亭 近江町店",q:"いきいき亭 近江町店",d:"Mon 22 breakfast · Omicho Market",o:"Seafood rice bowl",s:"3.65",x:"Tue",t:"turns",m:"10 counter seats, opens 7:00, queue. Cash.",u:T+"ishikawa/A1701/A170101/17001392/"},
-{c:"kanazawa",n:"Daikoku Sushi",j:"大國鮨",q:"大國鮨 金沢 西町",d:"Mon 22 lunch · beside Omicho",o:"Seasonal chef's-choice sushi, about 3,000 to 4,000 yen",s:"3.56",x:"Wed",t:"turns",m:"10 counter seats, bookable on 076-222-6211. Cash.",u:T+"ishikawa/A1701/A170101/17002412/"},
-{c:"kanazawa",n:"Otome Sushi",j:"乙女寿司",q:"乙女寿司 金沢",d:"Mon 22 lunch · Korinbo",o:"Chef's-choice sushi, 20,000 yen or more a head",s:"4.05",a:"Tabelog Bronze",x:"Wed, Sun, holidays",t:"together",m:"Counter plus a tatami room. Bookings open 2 months ahead, phone around 22 Dec on 076-231-7447. Confirm they will take a baby.",u:T+"ishikawa/A1701/A170101/17000107/"},
-{c:"kanazawa",n:"Tsubomi",j:"つぼみ",q:"つぼみ 金沢 柿木畠 甘味",d:"Mon 22 afternoon · after Kenrokuen",o:"Arrowroot noodles, matcha sweet bean soup",s:"3.66",a:"Top-100 sweets",x:"Wed",t:"together",m:"Shared table. Lap babies and prams fine. Cash.",u:T+"ishikawa/A1701/A170101/17000008/"},
-{c:"kanazawa",n:"Oden Takasago",j:"おでん 高砂",q:"おでん 高砂 金沢 片町",d:"Mon 22 dinner · Katamachi",o:"Wheat-gluten rounds, daikon, beef tendon, whelk",s:"3.59",x:"Sun",t:"together",m:"Counter with a few tables. Book on 076-231-1018. Cash.",u:T+"ishikawa/A1701/A170101/17000407/"},
-{c:"kanazawa",n:"Itaru Honten",j:"いたる 本店",q:"いたる 本店 金沢",d:"Mon 22 dinner, alternative · Korinbo",o:"Seafood izakaya",s:"3.62",a:"Top-100 izakaya",x:"Sun",t:"together",m:"Counter plus tatami. Book on 076-221-4194.",u:T+"ishikawa/A1701/A170101/17000009/"},
+{c:"kanazawa",n:"Iki-iki Tei",j:"いきいき亭 近江町店",q:"いきいき亭 近江町店",d:"Wed 24 breakfast · Omicho Market",o:"Seafood rice bowl",s:"3.65",x:"Tue",t:"turns",m:"10 counter seats, opens 7:00, queue. Cash.",u:T+"ishikawa/A1701/A170101/17001392/"},
+{c:"kanazawa",n:"Daikoku Sushi",j:"大國鮨",q:"大國鮨 金沢 西町",d:"Thu 25, before the train · beside Omicho",o:"Seasonal chef's-choice sushi, about 3,000 to 4,000 yen",s:"3.56",x:"Wed",t:"turns",m:"10 counter seats, bookable on 076-222-6211. Cash.",u:T+"ishikawa/A1701/A170101/17002412/"},
+{c:"kanazawa",n:"Otome Sushi",j:"乙女寿司",q:"乙女寿司 金沢",d:"Thu 25 lunch, with a later train · Korinbo",o:"Chef's-choice sushi, 20,000 yen or more a head",s:"4.05",a:"Tabelog Bronze",x:"Wed, Sun, holidays",t:"together",m:"Counter plus a tatami room. Bookings open 2 months ahead, phone around 22 Dec on 076-231-7447. Confirm they will take a baby.",u:T+"ishikawa/A1701/A170101/17000107/"},
+{c:"kanazawa",n:"Tsubomi",j:"つぼみ",q:"つぼみ 金沢 柿木畠 甘味",d:"Thu 25, before the train · after Kenrokuen",o:"Arrowroot noodles, matcha sweet bean soup",s:"3.66",a:"Top-100 sweets",x:"Wed",t:"together",m:"Shared table. Lap babies and prams fine. Cash.",u:T+"ishikawa/A1701/A170101/17000008/"},
+{c:"kanazawa",n:"Oden Takasago",j:"おでん 高砂",q:"おでん 高砂 金沢 片町",d:"Wed 24 dinner · Katamachi",o:"Wheat-gluten rounds, daikon, beef tendon, whelk",s:"3.59",x:"Sun",t:"together",m:"Counter with a few tables. Book on 076-231-1018. Cash.",u:T+"ishikawa/A1701/A170101/17000407/"},
+{c:"kanazawa",n:"Itaru Honten",j:"いたる 本店",q:"いたる 本店 金沢",d:"Wed 24 dinner, alternative · Korinbo",o:"Seafood izakaya",s:"3.62",a:"Top-100 izakaya",x:"Sun",t:"together",m:"Counter plus tatami. Book on 076-221-4194.",u:T+"ishikawa/A1701/A170101/17000009/"},
 {c:"kanazawa",n:"Menya Taiga",j:"麺屋大河",q:"麺屋大河 金沢",d:"Any day · near the station",o:"Miso ramen",s:"3.73",a:"Top-100 ramen",x:"Irregular",t:"turns",m:"12 counter seats, queue.",u:T+"ishikawa/A1701/A170101/17007507/"},
-{c:"kanazawa",n:"Yamasan Sushi",j:"山さん寿司 本店",q:"山さん寿司 本店 近江町市場",d:"Tue 23 breakfast · Omicho Market",o:"Piled-high seafood bowl",s:"3.65",x:"Irregular, confirm for the holiday",t:"together",m:"Tatami tables. Opens 9:00. A few reservations a day on 076-221-0055.",u:T+"ishikawa/A1701/A170101/17000196/"},
-{c:"kanazawa",n:"Mori Mori Sushi",j:"もりもり寿し 近江町店",q:"もりもり寿し 近江町店",d:"Sun 21 late lunch · Omicho Market",o:"Local five-piece plate, seared seaperch",s:"3.49",x:"Tuesday unclear",t:"turns",m:"Conveyor counter, queue. A local chain, but a good one.",u:T+"ishikawa/A1701/A170101/17000911/"},
+{c:"kanazawa",n:"Yamasan Sushi",j:"山さん寿司 本店",q:"山さん寿司 本店 近江町市場",d:"Wed 24 lunch or Thu 25 breakfast · Omicho Market",o:"Piled-high seafood bowl",s:"3.65",x:"Irregular",t:"together",m:"Tatami tables. Opens 9:00. A few reservations a day on 076-221-0055.",u:T+"ishikawa/A1701/A170101/17000196/"},
+{c:"kanazawa",n:"Mori Mori Sushi",j:"もりもり寿し 近江町店",q:"もりもり寿し 近江町店",d:"Tue 23 late lunch · Omicho Market",o:"Local five-piece plate, seared seaperch",s:"3.49",x:"Open daily on Google",t:"turns",m:"Conveyor counter, queue. A local chain, but a good one.",u:T+"ishikawa/A1701/A170101/17000911/"},
 {c:"kanazawa",n:"Omicho Croquette",j:"近江町コロッケ",q:"近江町コロッケ 金沢",d:"Any day · Omicho Market",o:"Crab or sweet shrimp croquette",s:"3.45",x:"Irregular",t:"takeaway",m:"Open 8:00 to 17:00.",u:T+"ishikawa/A1701/A170101/17003147/"},
-{c:"kanazawa",n:"Kuroyuri",j:"黒百合",q:"黒百合 金沢駅 おでん",d:"Tue 23 · inside Kanazawa Station",o:"Oden and local dishes",s:"3.49",a:"Top-100 izakaya",x:"None",t:"together",m:"Booths. Good before the train.",u:T+"ishikawa/A1701/A170101/17000022/"},
-{c:"kanazawa",n:"Kanazawa Chaya",j:"料理旅館 金沢茶屋",q:"料理旅館 金沢茶屋",d:"Mon 22 lunch · near the station",o:"Inn-style kaiseki, 15 minutes' walk from Omicho",s:"3.61",x:"Open daily",t:"room",p:"Lunch course 6,600 yen. Others 8,800 to 13,200.",m:"Rooms exist but the smallest size is not stated, so ask. 076-231-2225",u:T+"ishikawa/A1701/A170101/17006925/"},
-{c:"kanazawa",n:"Tsubajin",j:"つば甚",q:"つば甚 金沢",d:"Sun 21 dinner or Mon 22 · Teramachi",o:"Local kaiseki at Kanazawa's best-known traditional restaurant",s:"3.73",x:"Open daily",t:"room",p:"Lunch 20,000 yen. Dinner 27,500 or 38,500, room included.",m:"Every party gets its own room, chairs or tatami. Tell them about the baby in advance. 076-241-2181",u:T+"ishikawa/A1701/A170101/17000031/"},
-{c:"kanazawa",n:"Yamanoo",j:"山乃尾",q:"山乃尾 金沢 東山",d:"Sun 21 dinner or Mon 22 · above Higashi Chaya",o:"Kaiseki in detached rooms. Crab courses in winter",s:"3.75",x:"Open daily",t:"room",p:"From 30,000 yen. Crab courses 50,000 to 70,000. Room fee 5,000.",m:"Tatami rooms for two. Baby futon on request. Book 7 or more days ahead. 076-252-5171",u:T+"ishikawa/A1701/A170101/17000062/"},
+{c:"kanazawa",n:"Kuroyuri",j:"黒百合",q:"黒百合 金沢駅 おでん",d:"Thu 25 · inside Kanazawa Station",o:"Oden and local dishes",s:"3.49",a:"Top-100 izakaya",x:"None",t:"together",m:"Booths. Good before the train.",u:T+"ishikawa/A1701/A170101/17000022/"},
+{c:"kanazawa",n:"Kanazawa Chaya",j:"料理旅館 金沢茶屋",q:"料理旅館 金沢茶屋",d:"Wed 24 lunch · near the station",o:"Inn-style kaiseki, 15 minutes' walk from Omicho",s:"3.61",x:"Open daily",t:"room",p:"Lunch course 6,600 yen. Others 8,800 to 13,200.",m:"Rooms exist but the smallest size is not stated, so ask. 076-231-2225",u:T+"ishikawa/A1701/A170101/17006925/"},
+{c:"kanazawa",n:"Tsubajin",j:"つば甚",q:"つば甚 金沢",d:"Tue 23 dinner or Wed 24 · Teramachi",o:"Local kaiseki at Kanazawa's best-known traditional restaurant",s:"3.73",x:"Open daily",t:"room",p:"Lunch 20,000 yen. Dinner 27,500 or 38,500, room included.",m:"Every party gets its own room, chairs or tatami. Tell them about the baby in advance. 076-241-2181",u:T+"ishikawa/A1701/A170101/17000031/"},
+{c:"kanazawa",n:"Yamanoo",j:"山乃尾",q:"山乃尾 金沢 東山",d:"Tue 23 dinner or Wed 24 · above Higashi Chaya",o:"Kaiseki in detached rooms. Crab courses in winter",s:"3.75",x:"Open daily",t:"room",p:"From 30,000 yen. Crab courses 50,000 to 70,000. Room fee 5,000.",m:"Tatami rooms for two. Baby futon on request. Book 7 or more days ahead. 076-252-5171",u:T+"ishikawa/A1701/A170101/17000062/"},
 {c:"kanazawa",n:"Shogyotei",j:"松魚亭",q:"松魚亭 金沢",d:"Any of your three meals · above Higashi Chaya",o:"Fish and local dishes on the hill",s:"3.52",x:"Wed",t:"room",p:"Courses 7,500 or 9,500 yen.",m:"Ask for a full private room, not semi-private. Prams allowed, child chairs. Taxi there. 050-3155-1010",u:T+"ishikawa/A1701/A170101/17000064/"},
-{c:"kanazawa",n:"Genzaemon",j:"源左ェ門 木倉町店",q:"源左ェ門 木倉町店 金沢",d:"Sun 21 dinner · Katamachi",o:"Seafood izakaya. Course with grilled seaperch 7,000 yen",s:"3.59",x:"Wed. Dinner only",t:"room",p:"4,000 to 8,000 yen.",m:"Rooms exist but the smallest size is not stated, so ask. 076-232-7110",u:T+"ishikawa/A1701/A170101/17000109/"},
+{c:"kanazawa",n:"Genzaemon",j:"源左ェ門 木倉町店",q:"源左ェ門 木倉町店 金沢",d:"Tue 23 dinner · Katamachi",o:"Seafood izakaya. Course with grilled seaperch 7,000 yen",s:"3.59",x:"Wed. Dinner only",t:"room",p:"4,000 to 8,000 yen.",m:"Rooms exist but the smallest size is not stated, so ask. 076-232-7110",u:T+"ishikawa/A1701/A170101/17000109/"},
 // ---------- KYOTO ----------
 {c:"kyoto",n:"Menya Inoichi",j:"麺屋 猪一",q:"麺屋 猪一 京都 寺町",d:"Any evening · downtown",o:"Dashi ramen, white or dark soy",s:"3.71",a:"Top-100 ramen",x:"Irregular",t:"together",m:"Counter plus two tables. Babies and prams allowed. Numbered tickets before service.",u:T+"kyoto/A2601/A260201/26032368/"},
 {c:"kyoto",n:"Sugari",j:"和醸良麺 すがり",q:"和醸良麺 すがり 京都",d:"Any evening · downtown",o:"Offal dipping ramen",s:"3.67",a:"Top-100 ramen",x:"None listed",t:"turns",m:"10 counter seats. Primary-school age and up.",u:T+"kyoto/A2601/A260201/26006820/"},
-{c:"kyoto",n:"Gyoza Ryosho",j:"ぎょうざ処 高辻 亮昌 本店",q:"ぎょうざ処 高辻 亮昌 本店",d:"Any evening, incl. Tue 23 · downtown",o:"Gyoza set",s:"3.51",a:"Top-100 gyoza",x:"None",t:"together",m:"Mostly tables, walk-in. Smoking area is separated, not banned.",u:T+"kyoto/A2601/A260201/26017170/"},
-{c:"kyoto",n:"Tuzuri",j:"綴 つづり",q:"つづり 京都市下京区因幡堂町",d:"Wed 24, Thu 25 or Sat 27 dinner · downtown",o:"Simmered pork belly, potato salad, clam ramen to finish",s:"3.52",x:"Sun, holidays",t:"together",m:"Counter and tatami. Book on 075-341-0808. Not open Tue 23 or Sun 28.",u:T+"kyoto/A2601/A260201/26003488/"},
+{c:"kyoto",n:"Gyoza Ryosho",j:"ぎょうざ処 高辻 亮昌 本店",q:"ぎょうざ処 高辻 亮昌 本店",d:"Any evening, incl. Thu 25 · downtown",o:"Gyoza set",s:"3.51",a:"Top-100 gyoza",x:"None",t:"together",m:"Mostly tables, walk-in. Smoking area is separated, not banned.",u:T+"kyoto/A2601/A260201/26017170/"},
+{c:"kyoto",n:"Tuzuri",j:"綴 つづり",q:"つづり 京都市下京区因幡堂町",d:"Thu 25, Fri 26 or Sat 27 dinner · downtown",o:"Simmered pork belly, potato salad, clam ramen to finish",s:"3.52",x:"Sun, holidays",t:"together",m:"Counter and tatami. Book on 075-341-0808. Not open Tue 23 or Sun 28.",u:T+"kyoto/A2601/A260201/26003488/"},
 {c:"kyoto",n:"Mishima-tei",j:"三嶋亭 本店",q:"三嶋亭 本店 京都",d:"Any evening, the splurge · Teramachi",o:"Wagyu sukiyaki, 15,000 to 20,000 yen at dinner",s:"3.66",a:"Top-100 sukiyaki",x:"Confirm",t:"together",m:"Private tatami rooms. Lunch course about 8,600 yen. Book a few weeks ahead.",u:T+"kyoto/A2601/A260201/26000646/"},
 {c:"kyoto",n:"Kyogoku Kaneyo",j:"京極かねよ",q:"京極かねよ",d:"Any day but Wed · downtown",o:"Eel rice under a thick omelette",s:"3.49",x:"Wed",t:"together",m:"Families go to the upstairs tatami room. Confirm Tuesday dinner.",u:T+"kyoto/A2601/A260201/26001330/"},
 {c:"kyoto",n:"Miki Keiran",j:"三木鶏卵",q:"三木鶏卵 錦市場",d:"Any day · Nishiki Market",o:"Rolled dashi omelette",s:"3.45",x:"None",t:"takeaway",m:"Cash.",u:T+"kyoto/A2601/A260201/26004870/"},
 {c:"kyoto",n:"Daimaru Kyoto food hall",j:"大丸京都店",q:"大丸京都店",d:"Any evening · Shijo-Karasuma",o:"Bento, plus a Demachi Futaba bean mochi counter",s:"",x:"None",t:"takeaway",m:"Mochi sells out by evening."},
 {c:"kyoto",n:"Maruki Bakery",j:"まるき製パン所",q:"まるき製パン所 京都",d:"Any morning · Matsubara-Horikawa",o:"Ham roll, filled soft rolls",s:"3.73",a:"Top-100 bakery",x:"Mon",t:"takeaway",m:"From 6:30. Shuts at 14:00 on Sundays and holidays. Cash.",u:T+"kyoto/A2601/A260203/26003237/"},
-{c:"kyoto",n:"Unagi-ya Hirokawa",j:"うなぎ屋 廣川",q:"うなぎ屋 廣川 嵐山",d:"Wed 24 lunch · Arashiyama",o:"Grilled eel on rice",s:"3.72",a:"Top-100 eel",x:"Mon",t:"together",m:"Tatami and private rooms. Reservation only, book early on 075-871-5226.",u:T+"kyoto/A2601/A260403/26000921/"},
-{c:"kyoto",n:"Hiranoya",j:"平野屋",q:"平野屋 嵯峨鳥居本",d:"Wed 24 afternoon · Saga-Toriimoto",o:"Rice dumplings with matcha",s:"3.72",x:"Not stated",t:"together",m:"Tatami in a thatched teahouse at the end of the walk. Tea set looks to be walk-in.",u:T+"kyoto/A2601/A260403/26000808/"},
-{c:"kyoto",n:"Toyouke Chaya",j:"とようけ茶屋",q:"とようけ茶屋 北野天満宮",d:"Thu 25 lunch · facing Kitano Tenmangu",o:"Fresh wheat-gluten or tofu-skin rice bowl",s:"3.48",x:"Thu, Fri (may open on the 25th)",t:"together",m:"Queue. Cash. Phone 075-462-3662 to confirm.",u:T+"kyoto/A2601/A260501/26001508/"},
-{c:"kyoto",n:"Tawaraya",j:"たわらや",q:"たわらや 北野天満宮 うどん",d:"Thu 25 lunch, backup · Kitano",o:"Single thick-noodle udon",s:"3.47",x:"Irregular",t:"together",m:"Tables and tatami. Sells out after about 13:00.",u:T+"kyoto/A2601/A260501/26002560/"},
+{c:"kyoto",n:"Unagi-ya Hirokawa",j:"うなぎ屋 廣川",q:"うなぎ屋 廣川 嵐山",d:"Fri 26 lunch · Arashiyama",o:"Grilled eel on rice",s:"3.72",a:"Top-100 eel",x:"Mon",t:"together",m:"Tatami and private rooms. Reservation only, book early on 075-871-5226.",u:T+"kyoto/A2601/A260403/26000921/"},
+{c:"kyoto",n:"Hiranoya",j:"平野屋",q:"平野屋 嵯峨鳥居本",d:"Fri 26 afternoon · Saga-Toriimoto",o:"Rice dumplings with matcha",s:"3.72",x:"Not stated",t:"together",m:"Tatami in a thatched teahouse at the end of the walk. Tea set looks to be walk-in.",u:T+"kyoto/A2601/A260403/26000808/"},
+{c:"kyoto",n:"Toyouke Chaya",j:"とようけ茶屋",q:"とようけ茶屋 北野天満宮",d:"Thu 25, only if it opens for the market · facing Kitano Tenmangu",o:"Fresh wheat-gluten or tofu-skin rice bowl",s:"3.48",x:"Thu, Fri (may open on the 25th)",t:"together",m:"Queue. Cash. Phone 075-462-3662 to confirm.",u:T+"kyoto/A2601/A260501/26001508/"},
+{c:"kyoto",n:"Tawaraya",j:"たわらや",q:"たわらや 北野天満宮 うどん",d:"Thu 25 late lunch · Kitano",o:"Single thick-noodle udon",s:"3.47",x:"Irregular",t:"together",m:"Tables and tatami. Sells out after about 13:00.",u:T+"kyoto/A2601/A260501/26002560/"},
 {c:"kyoto",n:"Itosen",j:"糸仙",q:"糸仙 上七軒",d:"Thu 25 dinner · Kamishichiken",o:"Kyoto-style Chinese: spring rolls, sweet and sour pork",s:"3.64",a:"Top-100 Chinese",x:"Tue, Wed",t:"together",m:"Tables and tatami, bookable. Cash.",u:T+"kyoto/A2601/A260501/26000006/"},
 {c:"kyoto",n:"Yamamoto Menzo",j:"山元麺蔵",q:"山元麺蔵 京都 岡崎",d:"Sat 27 lunch · Okazaki",o:"Cold udon with burdock or chicken tempura",s:"3.98",a:"Top-100 udon",x:"Thu",t:"together",m:"Counter plus two tables. Child bowls. Same-day slots open at 09:00. Cash.",u:T+"kyoto/A2601/A260301/26002504/"},
 {c:"kyoto",n:"Omen Ginkakuji",j:"おめん 銀閣寺本店",q:"おめん 銀閣寺本店",d:"Sat 27 lunch · top of the Philosopher's Path",o:"Dipping udon with vegetables and sesame",s:"3.57",x:"Thu",t:"together",m:"77 seats, bookable.",u:T+"kyoto/A2601/A260302/26001803/"},
@@ -801,34 +803,34 @@ var P = [
 {c:"kyoto",n:"Torisei Honten",j:"鳥せい 本店",q:"鳥せい 本店 伏見",d:"Sun 28 afternoon · Fushimi",o:"Grilled chicken skewers, sake from the tank",s:"3.41",x:"Mon",t:"together",m:"In an old brewery. Prams fine.",u:T+"kyoto/A2601/A260601/26001213/"},
 {c:"kyoto",n:"Tsuki no Kurabito",j:"月の蔵人",q:"月の蔵人 伏見",d:"Sun 28 afternoon · Fushimi",o:"Fresh tofu, sake hotpot",s:"3.48",x:"None",t:"together",m:"Run by the Gekkeikan brewery.",u:T+"kyoto/A2601/A260601/26002346/"},
 {c:"kyoto",n:"Demachi Futaba",j:"出町ふたば",q:"出町ふたば",d:"Thu 25, Sat 27 or Sun 28 · Demachiyanagi",o:"The original bean mochi",s:"3.84",a:"Top-100 sweets",x:"Tue, 4th Wed",t:"takeaway",m:"Queue. Cash.",u:T+"kyoto/A2601/A260302/26001520/"},
-{c:"kyoto",n:"Kinobu",j:"京料理 木乃婦",q:"京料理 木乃婦",d:"Most days · 5 minutes from Shijo",o:"Classic Kyoto kaiseki",s:"3.60",x:"Possibly Wed 24",t:"room",p:"Lunch 6,000 to 8,000 yen. Dinner 15,000 to 30,000. No room charge.",m:"Sunken-floor room for 2 to 6. Prams allowed, you may bring baby food. 075-352-0001",u:T+"kyoto/A2601/A260201/26000824/"},
-{c:"kyoto",n:"Kaji",j:"京料理 かじ",q:"京料理 かじ 丸太町",d:"Any day but Wed 24 · Marutamachi",o:"Kaiseki in a townhouse. Winter hotpot courses",s:"3.53",x:"Wed",t:"room",p:"Lunch 5,000 yen. Courses 6,000 to 20,000. 15% surcharge for a room for two.",m:"Tables and chairs on tatami. Used to hosting baby celebrations. 075-231-3801",u:T+"kyoto/A2601/A260202/26001007/"},
-{c:"kyoto",n:"Yakiniku Yazawa",j:"焼肉矢澤 京都",q:"焼肉矢澤 京都",d:"Any dinner. Lunch on 23, 27, 28 Feb · 3 minutes from Shijo",o:"Wagyu grilled at the table",s:"3.75",a:"Top-100 yakiniku",x:"Open daily",t:"room",p:"Dinner 10,000 to 15,000 yen.",m:"Book the room by phone only. Prams allowed in rooms. 075-352-2914",u:T+"kyoto/A2601/A260201/26028368/"},
+{c:"kyoto",n:"Kinobu",j:"京料理 木乃婦",q:"京料理 木乃婦",d:"Most days · 5 minutes from Shijo",o:"Classic Kyoto kaiseki",s:"3.60",x:"Possibly Wed",t:"room",p:"Lunch 6,000 to 8,000 yen. Dinner 15,000 to 30,000. No room charge.",m:"Sunken-floor room for 2 to 6. Prams allowed, you may bring baby food. 075-352-0001",u:T+"kyoto/A2601/A260201/26000824/"},
+{c:"kyoto",n:"Kaji",j:"京料理 かじ",q:"京料理 かじ 丸太町",d:"Any day · Marutamachi",o:"Kaiseki in a townhouse. Winter hotpot courses",s:"3.53",x:"Wed",t:"room",p:"Lunch 5,000 yen. Courses 6,000 to 20,000. 15% surcharge for a room for two.",m:"Tables and chairs on tatami. Used to hosting baby celebrations. 075-231-3801",u:T+"kyoto/A2601/A260202/26001007/"},
+{c:"kyoto",n:"Yakiniku Yazawa",j:"焼肉矢澤 京都",q:"焼肉矢澤 京都",d:"Any dinner. Lunch on Sat 27 or Sun 28 · 3 minutes from Shijo",o:"Wagyu grilled at the table",s:"3.75",a:"Top-100 yakiniku",x:"Open daily",t:"room",p:"Dinner 10,000 to 15,000 yen.",m:"Book the room by phone only. Prams allowed in rooms. 075-352-2914",u:T+"kyoto/A2601/A260201/26028368/"},
 {c:"kyoto",n:"Muromachi Wakuden",j:"室町 和久傳",q:"室町 和久傳",d:"Lunch Mon, Fri, Sat, Sun · Karasuma-Oike",o:"Modern kaiseki. The top score on this list",s:"4.13",a:"Tabelog Bronze",x:"Wed",t:"room",p:"Lunch from 13,000 yen. Dinner 25,000 or 35,000.",m:"Rooms are sized for 4 or more, so ask if they will give one to two. 075-223-3200",u:T+"kyoto/A2601/A260202/26000621/"},
 {c:"kyoto",n:"Tempura Yoshikawa",j:"京・富小路 天ぷら吉川",q:"天ぷら吉川 京都 富小路",d:"Thu 25 onward · Tominokoji-Oike",o:"Tempura kaiseki in garden-view inn rooms",s:"3.62",a:"Top-100 tempura",x:"Tue, Wed",t:"room",p:"From 22,000 yen.",m:"Each room has its own toilet. Vaping is allowed in rooms, so ask for a smoke-free one. 075-221-5544",u:T+"kyoto/A2601/A260202/26001150/"},
 {c:"kyoto",n:"Sanjo Haku",j:"京都三条 箔",q:"京都三条 箔",d:"Lunch Sat 27 or Sun 28 · Kiyamachi-Sanjo",o:"Sukiyaki and shabu-shabu",s:"3.62",x:"Tue",t:"room",p:"Lunch from 12,100 yen. Dinner from 30,000.",m:"Book a private-room plan. Confirm the room is non-smoking. 075-254-8717",u:T+"kyoto/A2601/A260202/26030697/"},
 {c:"kyoto",n:"Minokichi Takeshigero",j:"美濃吉本店 竹茂楼",q:"美濃吉本店 竹茂楼",d:"Sat 27 lunch · near Nanzen-ji",o:"Kaiseki known for river fish and eel",s:"3.63",x:"Open daily",t:"room",p:"Lunch 13,200 or 16,500 yen. Dinner from 22,000.",m:"Tatami or sunken floor. Confirm a non-smoking room. 075-771-4185",u:T+"kyoto/A2601/A260301/26001001/"},
 {c:"kyoto",n:"Uosaburo",j:"魚三楼",q:"魚三楼 伏見",d:"Sun 28 lunch · Fushimi sake district",o:"Kaiseki from a house founded in 1764",s:"3.50",x:"Tue",t:"room",p:"Basket lunch 6,000 yen. Kaiseki from 19,000.",m:"Offers families a large tatami room. Ask for a private room when booking. 075-601-0061",u:T+"kyoto/A2601/A260601/26001211/"},
-{c:"kyoto",n:"Arashiyama Kumahiko",j:"嵐山熊彦",q:"嵐山熊彦",d:"Not Wed 24 · Arashiyama",o:"Riverside kaiseki",s:"3.50",x:"Tue, Wed",t:"room",p:"Private-room lunch 14,410 or 16,830 yen, all in.",m:"Upstairs tatami. Misses your Arashiyama day unless you swap days. 075-861-0004",u:T+"kyoto/A2601/A260403/26001010/"},
+{c:"kyoto",n:"Arashiyama Kumahiko",j:"嵐山熊彦",q:"嵐山熊彦",d:"Fri 26 · Arashiyama",o:"Riverside kaiseki",s:"3.50",x:"Tue, Wed",t:"room",p:"Private-room lunch 14,410 or 16,830 yen, all in.",m:"Upstairs tatami. Misses your Arashiyama day unless you swap days. 075-861-0004",u:T+"kyoto/A2601/A260403/26001010/"},
 // ---------- OSAKA ----------
-{c:"osaka",n:"Chitose",j:"千とせ 本店",q:"千とせ 本店 難波 肉吸い",d:"Fri 26 · Namba",o:"Beef and egg broth with egg on rice",s:"3.72",a:"Top-100 udon",x:"Tue",t:"together",m:"18 seats at shared tables. Open 10:30 to 14:30, go early. Cash.",u:T+"osaka/A2701/A270202/27002763/"},
-{c:"osaka",n:"Dotonbori Imai",j:"道頓堀 今井 本店",q:"道頓堀 今井 本店",d:"Fri 26 · Dotonbori",o:"Fried-tofu udon, famous for its broth",s:"3.58",x:"Wed",t:"together",m:"Tatami, prams can enter. The easiest sit-down in Osaka.",u:T+"osaka/A2701/A270202/27001289/"},
-{c:"osaka",n:"Ajinoya",j:"味乃家 本店",q:"味乃家 本店 難波",d:"Fri 26 · Namba",o:"Mixed okonomiyaki, or the noodle-layered version",s:"3.59",a:"Top-100 okonomiyaki",x:"Mon",t:"together",m:"Children's tableware. Book to skip the queue. Cash.",u:T+"osaka/A2701/A270202/27001439/"},
-{c:"osaka",n:"Mizuno",j:"美津の",q:"美津の 道頓堀 お好み焼",d:"Fri 26 · Dotonbori",o:"Okonomiyaki made with all-yam batter",s:"3.56",a:"Top-100 okonomiyaki",x:"None",t:"turns",m:"12 counter seats, queue.",u:T+"osaka/A2701/A270202/27001278/"},
-{c:"osaka",n:"Okaru",j:"おかる",q:"おかる 千日前 お好み焼",d:"Fri 26 · Sennichimae",o:"Pork okonomiyaki cooked at your table",s:"3.48",x:"Thu",t:"together",m:"All tables. Lunch is 12:00 to 14:30 only. Cash.",u:T+"osaka/A2701/A270202/27001276/"},
-{c:"osaka",n:"Takoyaki Wanaka",j:"たこ焼道楽 わなか 千日前本店",q:"たこ焼道楽 わなか 千日前本店",d:"Fri 26 · Sennichimae",o:"Octopus balls, mixed tray",s:"3.49",x:"None",t:"takeaway",m:"Takeaway window with seating behind. Cash.",u:T+"osaka/A2701/A270202/27002320/"},
-{c:"osaka",n:"Yaekatsu",j:"八重勝",q:"八重勝 新世界",d:"Fri 26 · Shinsekai",o:"Fried skewers, miso-stewed beef tendon",s:"3.49",x:"Thu",t:"turns",m:"Counter only, queue, takeaway possible. Cash.",u:T+"osaka/A2701/A270206/27000443/"},
-{c:"osaka",n:"551 Horai",j:"551蓬莱 本店",q:"551蓬莱 本店 難波",d:"Fri 26 · Namba",o:"Pork buns, eaten hot",s:"3.47",x:"Tue",t:"takeaway",m:"Fast queue at the street counter. Restaurant upstairs.",u:T+"osaka/A2701/A270202/27001312/"},
-{c:"osaka",n:"Okonomiyaki Kiji",j:"お好み焼 きじ 本店",q:"お好み焼 きじ 本店 新梅田食道街",d:"Fri 26 · Umeda",o:"Okonomiyaki",s:"3.66",a:"Top-100 okonomiyaki",x:"Sun",t:"together",m:"23 seats, queue from opening. Cash. Handy if you come through Osaka Station.",u:T+"osaka/A2701/A270101/27000297/"},
-{c:"osaka",n:"Hanshin Ikayaki",j:"阪神名物 いか焼き",q:"阪神名物 いか焼き 阪神梅田本店",d:"Fri 26 · Umeda, Hanshin store basement",o:"Pressed squid pancake",s:"3.49",x:"None",t:"takeaway",m:"Standing or takeaway.",u:T+"osaka/A2701/A270101/27105269/"},
+{c:"osaka",n:"Chitose",j:"千とせ 本店",q:"千とせ 本店 難波 肉吸い",d:"Day trip · Namba",o:"Beef and egg broth with egg on rice",s:"3.72",a:"Top-100 udon",x:"Tue",t:"together",m:"18 seats at shared tables. Open 10:30 to 14:30, go early. Cash.",u:T+"osaka/A2701/A270202/27002763/"},
+{c:"osaka",n:"Dotonbori Imai",j:"道頓堀 今井 本店",q:"道頓堀 今井 本店",d:"Day trip · Dotonbori",o:"Fried-tofu udon, famous for its broth",s:"3.58",x:"Wed",t:"together",m:"Tatami, prams can enter. The easiest sit-down in Osaka.",u:T+"osaka/A2701/A270202/27001289/"},
+{c:"osaka",n:"Ajinoya",j:"味乃家 本店",q:"味乃家 本店 難波",d:"Day trip · Namba",o:"Mixed okonomiyaki, or the noodle-layered version",s:"3.59",a:"Top-100 okonomiyaki",x:"Mon",t:"together",m:"Children's tableware. Book to skip the queue. Cash.",u:T+"osaka/A2701/A270202/27001439/"},
+{c:"osaka",n:"Mizuno",j:"美津の",q:"美津の 道頓堀 お好み焼",d:"Day trip · Dotonbori",o:"Okonomiyaki made with all-yam batter",s:"3.56",a:"Top-100 okonomiyaki",x:"None",t:"turns",m:"12 counter seats, queue.",u:T+"osaka/A2701/A270202/27001278/"},
+{c:"osaka",n:"Okaru",j:"おかる",q:"おかる 千日前 お好み焼",d:"Day trip · Sennichimae",o:"Pork okonomiyaki cooked at your table",s:"3.48",x:"Thu",t:"together",m:"All tables. Lunch is 12:00 to 14:30 only. Cash.",u:T+"osaka/A2701/A270202/27001276/"},
+{c:"osaka",n:"Takoyaki Wanaka",j:"たこ焼道楽 わなか 千日前本店",q:"たこ焼道楽 わなか 千日前本店",d:"Day trip · Sennichimae",o:"Octopus balls, mixed tray",s:"3.49",x:"None",t:"takeaway",m:"Takeaway window with seating behind. Cash.",u:T+"osaka/A2701/A270202/27002320/"},
+{c:"osaka",n:"Yaekatsu",j:"八重勝",q:"八重勝 新世界",d:"Day trip · Shinsekai",o:"Fried skewers, miso-stewed beef tendon",s:"3.49",x:"Thu",t:"turns",m:"Counter only, queue, takeaway possible. Cash.",u:T+"osaka/A2701/A270206/27000443/"},
+{c:"osaka",n:"551 Horai",j:"551蓬莱 本店",q:"551蓬莱 本店 難波",d:"Day trip · Namba",o:"Pork buns, eaten hot",s:"3.47",x:"Tue",t:"takeaway",m:"Fast queue at the street counter. Restaurant upstairs.",u:T+"osaka/A2701/A270202/27001312/"},
+{c:"osaka",n:"Okonomiyaki Kiji",j:"お好み焼 きじ 本店",q:"お好み焼 きじ 本店 新梅田食道街",d:"Day trip · Umeda",o:"Okonomiyaki",s:"3.66",a:"Top-100 okonomiyaki",x:"Sun",t:"together",m:"23 seats, queue from opening. Cash. Handy if you come through Osaka Station.",u:T+"osaka/A2701/A270101/27000297/"},
+{c:"osaka",n:"Hanshin Ikayaki",j:"阪神名物 いか焼き",q:"阪神名物 いか焼き 阪神梅田本店",d:"Day trip · Umeda, Hanshin store basement",o:"Pressed squid pancake",s:"3.49",x:"None",t:"takeaway",m:"Standing or takeaway.",u:T+"osaka/A2701/A270101/27105269/"},
 // ---------- NARA ----------
-{c:"nara",n:"Nakatanidou",j:"中谷堂",q:"中谷堂 奈良",d:"Fri 26 · near Kintetsu Nara",o:"Fresh-pounded mugwort mochi",s:"3.72",a:"Top-100 sweets",x:"Tue",t:"takeaway",m:"Prams fine. Cash.",u:T+"nara/A2901/A290101/29000222/"},
-{c:"nara",n:"Awa Naramachi",j:"粟 ならまち店",q:"粟 ならまち店 奈良",d:"Fri 26 lunch · Naramachi",o:"Set lunch of heirloom vegetables and local beef, about 3,000 to 4,000 yen",s:"3.66",x:"Tue",t:"together",m:"Tatami and private rooms. Reservation only, by the day before.",u:T+"nara/A2901/A290101/29001643/"},
-{c:"nara",n:"Sobakiri Momoyozuki",j:"そば切り 百夜月",q:"そば切り 百夜月 奈良",d:"Fri 26 lunch · near Kintetsu Nara",o:"Pure buckwheat soba",s:"3.54",a:"Top-100 soba",x:"Tue, Wed",t:"turns",m:"14 seats, queue before opening. Cash.",u:T+"nara/A2901/A290101/29000692/"},
-{c:"nara",n:"Soba Kitahara",j:"そば処 喜多原",q:"そば処 喜多原 奈良",d:"Fri 26 lunch · near Todai-ji",o:"Soba",s:"3.62",x:"Unclear",t:"together",m:"Tatami tables.",u:T+"nara/A2901/A290101/29000690/"},
-{c:"nara",n:"Kasuga Ninaijaya",j:"春日荷茶屋",q:"春日荷茶屋 奈良",d:"Fri 26 · Kasuga Taisha approach",o:"Seasonal rice porridge",s:"3.54",x:"Mon in February",t:"together",m:"50 seats, some in the garden.",u:T+"nara/A2901/A290101/29000715/"},
-{c:"nara",n:"Kamameshi Shizuka",j:"志津香 公園店",q:"釜めし 志津香 公園店 奈良",d:"Fri 26 lunch · Nara Park",o:"Seven-ingredient pot rice",s:"3.42",x:"Tue",t:"together",m:"Tatami. Long queue plus cooking time.",u:T+"nara/A2901/A290101/29000714/"},
-{c:"nara",n:"Tanaka",j:"柿の葉すし本舗 たなか",q:"柿の葉すし本舗 たなか なら本店",d:"Fri 26 · Higashimuki arcade",o:"Persimmon-leaf sushi",s:"3.25",x:"None",t:"takeaway",m:"A box for the park. Better bought than eaten in.",u:T+"nara/A2901/A290101/29006750/"}
+{c:"nara",n:"Nakatanidou",j:"中谷堂",q:"中谷堂 奈良",d:"Day trip · near Kintetsu Nara",o:"Fresh-pounded mugwort mochi",s:"3.72",a:"Top-100 sweets",x:"Tue",t:"takeaway",m:"Prams fine. Cash.",u:T+"nara/A2901/A290101/29000222/"},
+{c:"nara",n:"Awa Naramachi",j:"粟 ならまち店",q:"粟 ならまち店 奈良",d:"Day trip lunch · Naramachi",o:"Set lunch of heirloom vegetables and local beef, about 3,000 to 4,000 yen",s:"3.66",x:"Tue",t:"together",m:"Tatami and private rooms. Reservation only, by the day before.",u:T+"nara/A2901/A290101/29001643/"},
+{c:"nara",n:"Sobakiri Momoyozuki",j:"そば切り 百夜月",q:"そば切り 百夜月 奈良",d:"Day trip lunch · near Kintetsu Nara",o:"Pure buckwheat soba",s:"3.54",a:"Top-100 soba",x:"Tue, Wed",t:"turns",m:"14 seats, queue before opening. Cash.",u:T+"nara/A2901/A290101/29000692/"},
+{c:"nara",n:"Soba Kitahara",j:"そば処 喜多原",q:"そば処 喜多原 奈良",d:"Day trip lunch · near Todai-ji",o:"Soba",s:"3.62",x:"Unclear",t:"together",m:"Tatami tables.",u:T+"nara/A2901/A290101/29000690/"},
+{c:"nara",n:"Kasuga Ninaijaya",j:"春日荷茶屋",q:"春日荷茶屋 奈良",d:"Day trip · Kasuga Taisha approach",o:"Seasonal rice porridge",s:"3.54",x:"Mon in February",t:"together",m:"50 seats, some in the garden.",u:T+"nara/A2901/A290101/29000715/"},
+{c:"nara",n:"Kamameshi Shizuka",j:"志津香 公園店",q:"釜めし 志津香 公園店 奈良",d:"Day trip lunch · Nara Park",o:"Seven-ingredient pot rice",s:"3.42",x:"Tue",t:"together",m:"Tatami. Long queue plus cooking time.",u:T+"nara/A2901/A290101/29000714/"},
+{c:"nara",n:"Tanaka",j:"柿の葉すし本舗 たなか",q:"柿の葉すし本舗 たなか なら本店",d:"Day trip · Higashimuki arcade",o:"Persimmon-leaf sushi",s:"3.25",x:"None",t:"takeaway",m:"A box for the park. Better bought than eaten in.",u:T+"nara/A2901/A290101/29006750/"}
 ];
 
 // Dish photos from Wikimedia Commons: [file, author, licence]
@@ -1336,6 +1338,13 @@ function initMaps(){
       if (isS) mk.bindTooltip(x.o.n, {permanent: true, direction: "right", offset: [10, 0], className: "sightlab"});
       bounds.push(x.g);
     });
+    HOTEL_SLOTS.filter(function(sl){ return sl.c === id; }).forEach(function(sl){
+      var h = tripGet("hotel", sl.id); if (!h || !h.lat) return;
+      L.marker([h.lat, h.lng], {icon: L.divIcon({className: "hotel-ic", html: "<span>\u2302</span>", iconSize: null, iconAnchor: [15, 15], popupAnchor: [0, -12]}), zIndexOffset: 600}).addTo(m)
+        .bindTooltip(h.n, {permanent: true, direction: "right", offset: [14, 0], className: "sightlab hotellab"})
+        .bindPopup('<div class="pop"><b>' + esc(h.n) + '</b><span class="popmeta">' + esc(sl.dates) + '</span><span class="poplinks"><a class="ref go" href="' + hotelNav(h) + '" target="_blank" rel="noopener">Back to hotel</a><button type="button" class="ref" data-show="' + esc(JSON.stringify(hotelTaxi(h))) + '">Taxi card</button></span></div>');
+      bounds.push([h.lat, h.lng]);
+    });
     if (state.pos && pts.some(function(x){ return distM(state.pos, x.g) < 6000; })) {
       L.circleMarker(state.pos, {radius: 9, color: "#fff", weight: 2.5, fillColor: "#1e6fd9", fillOpacity: 1}).addTo(m).bindTooltip("You", {permanent: true, direction: "top", className: "youlab"});
       L.circle(state.pos, {radius: 120, color: "#1e6fd9", weight: 1, fillColor: "#1e6fd9", fillOpacity: .15}).addTo(m);
@@ -1728,7 +1737,7 @@ var TRIP_KEY = "trip-v1", TRIP_SECTIONS = ["fav", "done", "book", "hotel", "mine
 function tripNorm(t){ t = t || {}; TRIP_SECTIONS.forEach(function(k){ if (!t[k] || typeof t[k] !== "object") t[k] = {}; }); return t; }
 var TRIP = (function(){ try { return tripNorm(JSON.parse(localStorage.getItem(TRIP_KEY) || "null")); } catch (e) { return tripNorm(null); } })();
 function tripSave(){ try { localStorage.setItem(TRIP_KEY, JSON.stringify(TRIP)); } catch (e) {} }
-function tripGet(s, k){ var e = TRIP[s][k]; return e ? e.v : null; }
+function tripGet(s, k){ var e = TRIP[s][k]; if (!e && s === "hotel" && typeof HOTEL_DEFAULT !== "undefined") return HOTEL_DEFAULT[k] || null; return e ? e.v : null; }
 function tripSet(s, k, v){ TRIP[s][k] = {v: v, t: Date.now()}; tripSave(); }
 function tripMerge(other){
   var n = 0; other = tripNorm(other);
@@ -1830,11 +1839,18 @@ function phraseRow(ph){
 
 // ---------- hotels ----------
 var HOTEL_SLOTS = [
-  {id: "tokyo1", c: "tokyo", label: "Tokyo, first stay", dates: "17 to 21 Feb", from: "2027-02-17", to: "2027-02-21"},
-  {id: "kanazawa", c: "kanazawa", label: "Kanazawa", dates: "21 to 23 Feb", from: "2027-02-21", to: "2027-02-23"},
-  {id: "kyoto", c: "kyoto", label: "Kyoto", dates: "23 Feb to 1 Mar", from: "2027-02-23", to: "2027-03-01"},
-  {id: "tokyo2", c: "tokyo", label: "Tokyo, last nights", dates: "1 to 3 Mar", from: "2027-03-01", to: "2027-03-03"}
+  {id: "tokyo1", c: "tokyo", label: "Tokyo, Tsukiji", dates: "17 to 23 Feb", from: "2027-02-17", to: "2027-02-23"},
+  {id: "kanazawa", c: "kanazawa", label: "Kanazawa", dates: "23 to 25 Feb", from: "2027-02-23", to: "2027-02-25"},
+  {id: "kyoto", c: "kyoto", label: "Kyoto", dates: "25 Feb to 1 Mar", from: "2027-02-25", to: "2027-03-01"},
+  {id: "tokyo2", c: "tokyo", label: "Tokyo, Ueno", dates: "1 to 3 Mar", from: "2027-03-01", to: "2027-03-03"}
 ];
+// Confirmed bookings, used until a hotel is edited on the phone
+var HOTEL_DEFAULT = {
+  tokyo1: {n: "Section L Tsukiji", a: "東京都中央区築地6-26-5", ph: "070-2331-8362", lat: 35.664736, lng: 139.771449, note: "Confirmed, ¥218,800. Beside the outer market; reviews mention market carts early in the morning."},
+  kanazawa: {n: "Tokyu Stay Kanazawa", a: "石川県金沢市南町4-50", ph: "076-223-8109", lat: 36.567514, lng: 136.65392, note: "Confirmed, ¥38,507. About five minutes' walk to Omicho Market; buses to the station stop outside."},
+  kyoto: {n: "RESI STAY Kuon", a: "京都府京都市中京区高倉通蛸薬師上る和久屋町357", ph: "", lat: 35.006462, lng: 135.762647, note: "Confirmed, ¥72,300. A few minutes from Nishiki Market. Check-in is usually at RESI STAY's counter near Kyoto Station, with a shuttle to the building: check the booking email."},
+  tokyo2: {n: "&Here Tokyo Ueno", a: "東京都台東区上野2-11-18", ph: "03-6240-1161", lat: 35.709325, lng: 139.77094, note: "Confirmed, ¥117,612. Faces the pond in Ueno Park; Okachimachi station is about five minutes' walk."}
+};
 function hotelNav(h){
   if (h.lat) return coordNav([h.lat, h.lng]);
   return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(h.a || h.n) + "&travelmode=walking";
@@ -2110,30 +2126,31 @@ var TRAINS = [
    steps: [
      "From Haneda Terminal 3 the Keikyu station is underground, with lifts down from the arrivals floor.",
      "Take a Keikyu train marked for Higashi-ginza or Asakusa. It runs straight onto the Toei Asakusa Line, about 30 minutes to Shimbashi, and Higashi-ginza is the next stop.",
-     "At Higashi-ginza, look for the lift signs or switch on the step-free layer in the Tokyo map to see which exit has a lift."],
+     "Section L Tsukiji is about a 10 minute flat walk from Higashi-ginza. Find the exit with a lift using the step-free layer on the Tokyo map, or take a taxi from the station."],
    pram: "One train all the way, so the easiest option with a pram. The Monorail route needs two changes.",
    taxi: "Taxi: metered, about 35 minutes. There is no flat airport fare to Chuo ward; expect over 6,000 yen plus tolls, and 20% more between 22:00 and 05:00.",
    check: "Which Higashi-ginza exit has the lift. Ask: エレベーターがある出口はどこですか？",
    src: ["https://www.kotsu.metro.tokyo.jp/eng/guides/airportaccess/", "https://www.taxi-tokyo.or.jp/english/teigaku/qa.html"]},
-  {date: "21 Feb", w: "Sun", title: "Tokyo to Kanazawa, Hokuriku Shinkansen", time: "Kagayaki, 2 hours 28 minutes. All seats reserved",
+  {date: "23 Feb", w: "Tue", title: "Tokyo to Kanazawa, Hokuriku Shinkansen", time: "Kagayaki, 2 hours 28 minutes. All seats reserved",
    steps: [
-     "Reserve seats in advance; Kagayaki has no unreserved cars.",
+     "23 Feb is a public holiday and Kagayaki has no unreserved cars. Seats go on sale one month ahead, so book on 23 Jan.",
      "Car 7 has the large accessible toilet and the wheelchair space, so seats in car 7 keep you close to both. Car 11 (Green car) also has one.",
      "Bags: no oversized-bag reservation is needed on this line. Up to two items each, 250 cm total size and 30 kg. Space is first come, first served."],
    pram: "Prams do not have to be folded. Some trains have an open area for wheelchairs and prams; otherwise keep it at your feet.",
    check: "The lift route to the shinkansen platforms at Tokyo station. Station staff will walk you to it if asked.",
    src: ["https://www.westjr.co.jp/global/en/shinkansen/hokuriku-shinkansen/", "https://www.westjr.co.jp/global/en/train/shinkansen/hokuriku-shinkansen/user-friendly-equipment", "https://www.jreast.co.jp/en/multi/luggage-area/"]},
-  {date: "23 Feb", w: "Tue", title: "Kanazawa to Kyoto, change at Tsuruga", time: "About 2 hours: Hokuriku Shinkansen to Tsuruga, then Thunderbird, about 50 minutes",
+  {date: "25 Feb", w: "Thu", title: "Kanazawa to Kyoto, change at Tsuruga", time: "About 2 hours: Hokuriku Shinkansen to Tsuruga, then Thunderbird, about 50 minutes",
    steps: [
-     "23 Feb is a public holiday and both trains are all-reserved. Seats go on sale one month ahead, so book on 23 Jan.",
+     "Both trains are all-reserved. Seats go on sale one month ahead, on 25 Jan.",
      "At Tsuruga the shinkansen arrives on the 3rd floor and the Thunderbird to Kyoto leaves from track 33 on the 1st floor. About 150 m with two escalator rides and a transfer gate.",
      "With a pram, book the 13 or 15 minute connection the ticket machines offer, not the 8 minute one, and follow the lift signs.",
-     "Put all your paper tickets into the transfer gate together; with four or more tickets, go to the staffed gate."],
+     "Put all your paper tickets into the transfer gate together; with four or more tickets, go to the staffed gate.",
+     "In Kyoto, RESI STAY check-in is usually at their counter near Kyoto Station, with a shuttle to the building. Check the booking email before you travel."],
    pram: "Allow the longer connection and ask for the lift: エレベーターはどこですか？",
    tickets: "Each train needs its own limited express ticket. The Hokuriku One-way Ticket for overseas visitors covers both (6,500 yen per adult when last checked).",
    check: "Which Thunderbird car has the multipurpose room. Ask the conductor.",
    src: ["https://www.westjr.co.jp/global/en/howto/tsuruga_change", "https://ekitan.com/en/article/thunderbird", "https://www.kanazawastation.com/traveling-between-kyoto-and-kanazawa/"]},
-  {date: "26 Feb", w: "Fri", title: "Day trip from Kyoto: Osaka or Nara", time: "Under an hour either way",
+  {date: "Optional, instead of any Kyoto day", w: "", title: "Day trip from Kyoto: Osaka or Nara", time: "Under an hour either way",
    steps: [
      "Osaka: JR Special Rapid, Kyoto to Osaka in about 29 minutes (580 yen). Or Hankyu from Kyoto-kawaramachi, near Nishiki, to Osaka-umeda in about 43 minutes (410 yen).",
      "Nara: Kintetsu from Kyoto station. Limited Express about 35 minutes (1,280 yen, reserved) or Express about 45 minutes (760 yen, some need a change at Yamato-Saidaiji). Kintetsu-Nara station is right by the park.",
@@ -2146,20 +2163,24 @@ var TRAINS = [
      "Big bags of 160 to 250 cm total size need a 'seat with oversized baggage area' (last row in some cars), booked in advance. Without one there is a 1,000 yen charge.",
      "Prams are exempt from that rule, but the last-row space is only yours if you book those seats, so book them for the pram. Booking opens one month ahead, on 1 Feb.",
      "On the N700S trains car 9 has the multipurpose room, used for nursing. Every car's Western-style toilet has a nappy-change table.",
-     "For Mount Fuji, book a window seat E. It appears about 40 to 45 minutes before Tokyo, weather permitting."],
+     "For Mount Fuji, book a window seat E. It appears about 40 to 45 minutes before Tokyo, weather permitting.",
+     "From Tokyo station to &Here Tokyo Ueno: the Yamanote line north to Okachimachi, then about five minutes' walk. Or a taxi from the Yaesu side."],
    pram: "Book the oversized-baggage seats so the pram has a home behind you.",
    src: ["https://global.jr-central.co.jp/en/info/oversized-baggage/", "https://www.westjr.co.jp/global/en/train/shinkansen/tokaido-sanyo-shinkansen/user-friendly-equipment/"]},
-  {date: "3 Mar", w: "Wed", title: "Ginza to Haneda", time: "About 30 to 35 minutes, no change of train",
+  {date: "3 Mar", w: "Wed", title: "Ueno to Haneda", time: "About 40 minutes, one change",
    steps: [
-     "From Higashi-ginza take a Toei Asakusa Line train marked for Haneda Airport. It becomes a Keikyu train and runs to Terminal 3.",
+     "JR Yamanote or Keihin-Tohoku line from Okachimachi or Ueno to Hamamatsucho, about 13 minutes.",
+     "Change to the Tokyo Monorail, which starts at Hamamatsucho, so you can wait for a train with seats. About 13 to 20 minutes to Terminal 3.",
      "Leave more time than you think: check-in, the pram tag and security all take longer with a baby."],
-   taxi: "Taxi: hail one or ask the hotel. Flat-fare airport taxis from Chuo ward must be booked at least an hour ahead.",
-   src: ["https://www.kotsu.metro.tokyo.jp/eng/guides/airportaccess/", "https://www.taxi-tokyo.or.jp/english/teigaku/qa.html"]}
+   pram: "One change, and the monorail starts at Hamamatsucho, so boarding with the pram is calm.",
+   taxi: "Taxi: ask the hotel to book an airport taxi the day before, at least an hour ahead, and ask the fare when you book.",
+   check: "Lifts at Okachimachi and Hamamatsucho. Use the step-free layer on the Tokyo map.",
+   src: ["https://tokyo-haneda.com/en/access/train", "https://app.nearme.jp/en_us/blog/articles/2020-05-19-haneda-airport-access-from-ueno-station/", "https://www.taxi-tokyo.or.jp/english/teigaku/qa.html"]}
 ];
 var FARE_NOTE = "Baby fares: under-6s ride free on an adult's lap. You only pay a child fare if the baby has a reserved seat of its own.";
 
 function trainCard(t, inline){
-  return '<div class="train' + (inline ? ' inline' : '') + '"><p class="train-d">' + esc(t.w + " " + t.date) + '</p><h3 class="train-t">\u{1F685} ' + esc(t.title) + '</h3><p class="train-time">' + esc(t.time) + '</p>'
+  return '<div class="train' + (inline ? ' inline' : '') + '"><p class="train-d">' + esc((t.w ? t.w + " " : "") + t.date) + '</p><h3 class="train-t">\u{1F685} ' + esc(t.title) + '</h3><p class="train-time">' + esc(t.time) + '</p>'
     + '<ol class="train-steps">' + t.steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>'
     + (t.pram ? '<p class="train-x"><b>Pram:</b> ' + esc(t.pram) + '</p>' : '')
     + (t.tickets ? '<p class="train-x"><b>Tickets:</b> ' + esc(t.tickets) + '</p>' : '')
@@ -2369,8 +2390,8 @@ var Music = (function(){
 })();
 
 var VIEWS = [{id:"city", name:"By city"}, {id:"days", name:"Suggested day"}, {id:"phrases", name:"Phrases"}, {id:"kit", name:"Trip kit"}];
-var CITY_SUB = {tokyo:"17 to 21 Feb and 1 to 3 Mar", kanazawa:"21 to 23 Feb", kyoto:"23 Feb to 1 Mar", osaka:"Day trip option, Fri 26 Feb", nara:"Day trip option, Fri 26 Feb"};
-var CITY_NOTE = {tokyo:"Based around Ginza and Tsukiji, then near Tokyo Station on the way home.", kanazawa:"Two nights beside Omicho Market. Closing days decide which oden house you eat at each night.", kyoto:"Six nights near Nishiki Market. The longest stay and the easiest walking of the trip.", osaka:"The stronger food day of the two day-trip options, about 30 minutes from Kyoto.", nara:"The gentler walk of the two day-trip options, about 45 minutes from Kyoto."};
+var CITY_SUB = {tokyo:"17 to 23 Feb and 1 to 3 Mar", kanazawa:"23 to 25 Feb", kyoto:"25 Feb to 1 Mar", osaka:"Optional day trip from Kyoto", nara:"Optional day trip from Kyoto"};
+var CITY_NOTE = {tokyo:"Six nights at Section L Tsukiji, beside the outer market, then two nights at &Here Tokyo Ueno, facing the pond in Ueno Park.", kanazawa:"Two nights at Tokyu Stay Kanazawa, five minutes from Omicho Market. Your full day is a Wednesday, when many places close, so the plan works around it.", kyoto:"Four nights at RESI STAY Kuon, a few minutes from Nishiki Market, with the easiest walking of the trip.", osaka:"Optional: the stronger food day of the two day trips, about 30 minutes from Kyoto. Swap it in for any Kyoto day.", nara:"Optional: the gentler walk of the two day trips, about 45 minutes from Kyoto. Swap it in for any Kyoto day."};
 var CITY_LIST = ["tokyo","kanazawa","kyoto","osaka","nara"].map(function(id){ return {id:id, name:CITY_NAMES[id]}; });
 var CITY_ART = {tokyo:"tokyo", kanazawa:"kenrokuen", kyoto:"kyoto", osaka:"osaka", nara:"nara"};
 var state = {view:"city", city:"tokyo", type:"all", q:"", pos:null, posErr:"", posTime:"", favOnly:false};
