@@ -518,10 +518,11 @@ var SIGHTS = [
 
 // Day plans. Steps: [time, text, refs]. A ref is "p:<place name>" or "s:<sight id>".
 var DAYS = [
-{d:"17",m:"Feb",w:"Wed",c:"tokyo",art:"tokyo",title:"Land in Tokyo",sum:"Nothing booked. Get to the hotel, stretch your legs and eat something easy.",sights:[],videos:[],
+{d:"17",m:"Feb",w:"Wed",c:"tokyo",art:"tokyo",title:"Land in Tokyo",sum:"CZ385 lands at Haneda Terminal 3 at 13:35. Nothing booked: get to the hotel, stretch your legs and eat something easy.",sights:[],videos:[],
  combos:[
   {k:"Easy",name:"Soft landing",steps:[
-   ["Afternoon","Check in at Section L Tsukiji, beside the outer market, and let the baby reset.",[]],
+   ["13:35","Land at Haneda Terminal 3. Allow about an hour for immigration, bags and the pram.",[]],
+   ["15:30","Check in at Section L Tsukiji, beside the outer market, and let the baby reset.",[]],
    ["16:30","Short walk along Ginza's main street to get some daylight.",[]],
    ["17:30","Pick up bento, sushi and sweets from the basement food hall and eat in the room.",["p:Ginza Mitsukoshi food hall"]]]},
   {k:"Food-led",name:"If you still have energy",steps:[
@@ -717,12 +718,14 @@ var DAYS = [
    ["11:00","Take turns at cutlets at Ponta Honke.",["p:Ponta Honke"]],
    ["13:00","Nap, then the temple in the afternoon light.",["s:sensoji"]],
    ["17:00","Udon and small plates on tatami in Nezu.",["p:Nezu Kamachiku"]]]}]},
-{d:"3",m:"Mar",w:"Wed",c:"tokyo",art:"plane",title:"Fly home",sum:"Keep it simple and leave more time than you think you need.",sights:[],videos:[],
+{d:"3",m:"Mar",w:"Wed",c:"tokyo",art:"plane",title:"Fly home",sum:"CZ386 leaves Haneda Terminal 3 at 15:05 and check-in closes at 14:05. Leave the hotel by 11:30.",sights:["ueno"],videos:[],
  combos:[
   {k:"Easy",name:"Out the door",steps:[
-   ["Day before","Send big bags to the airport from the front desk.",[]],
-   ["Morning","Bento and sweets for the flight from the food shops inside Ueno station.",[]],
-   ["Then","Train via Hamamatsucho and the monorail, about 40 minutes, or a taxi booked the day before.",[]]]}]}
+   ["Day before","Book an airport taxi at the front desk if you want one.",[]],
+   ["9:30","Last walk around the pond, across the road.",["s:ueno"]],
+   ["10:45","Bento and sweets for the flight from the food shops inside Ueno station.",[]],
+   ["11:30","Leave the hotel: train via Hamamatsucho and the monorail, about 40 minutes, or the taxi.",[]],
+   ["12:30","At Terminal 3, with time for check-in, the pram tag and security.",[]]]}]}
 ];
 
 var TYPES = [
@@ -2098,9 +2101,20 @@ function saveEverything(btn){
 }
 
 // ---------- trip kit view ----------
+var FLIGHTS = [
+  ["Tue 16 Feb", "CZ302", "Sydney T1 22:05", "Guangzhou T2 05:00 (Wed)", "Change in Guangzhou: 3 h 50 min"],
+  ["Wed 17 Feb", "CZ385", "Guangzhou T2 08:50", "Haneda T3 13:35", "Check-in closes 45 min before departure"],
+  ["Wed 3 Mar", "CZ386", "Haneda T3 15:05", "Guangzhou T2 19:10", "Check-in closes at 14:05. Change in Guangzhou: 1 h 40 min"],
+  ["Wed 3 Mar", "CZ325", "Guangzhou T2 20:50", "Sydney T1 09:25 (Thu 4 Mar)", "Check-in closes 45 min before departure"]
+];
+function flightsHtml(){
+  return '<h2 class="kit-h" id="k-flights">Flights</h2><div class="kitbox"><p class="meta small">China Southern, Business, 2 bags each.</p><ul class="helplist">'
+    + FLIGHTS.map(function(f){ return '<li><div><b>' + esc(f[0] + " · " + f[1]) + '</b><p class="meta small">' + esc(f[2] + " \u2192 " + f[3]) + '<br>' + esc(f[4]) + '</p></div></li>'; }).join("")
+    + '</ul></div>';
+}
 function kitHtml(){
   var h = '<section class="kit"><nav class="kitnav" aria-label="Trip kit sections">'
-    + [["k-help","Help"],["k-hotels","Hotels"],["k-book","Bookings"],["trains","Trains"],["k-off","Offline"],["k-share","Share"]].map(function(x){ return '<a class="chip" href="#' + x[0] + '" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</nav>';
+    + [["k-help","Help"],["k-flights","Flights"],["k-hotels","Hotels"],["k-book","Bookings"],["trains","Trains"],["k-off","Offline"],["k-share","Share"]].map(function(x){ return '<a class="chip" href="#' + x[0] + '" data-jump="' + x[0] + '">' + x[1] + '</a>'; }).join("") + '</nav>';
   h += '<h2 class="kit-h" id="k-off">App and offline</h2><div class="kitbox"><p id="installStat">' + installText() + '</p><button type="button" class="chip on" data-install hidden>⤓ Install app</button>'
     + '<p>Save everything once on Wi-Fi before you fly: street maps for all five cities, step-free data, photos and artwork. Roughly 40 to 60 MB.</p>'
     + '<button type="button" class="chip on" id="saveAll">⤓ Save everything for offline</button><progress id="saveBar" max="1" value="0" hidden></progress>'
@@ -2108,6 +2122,7 @@ function kitHtml(){
   h += '<h2 class="kit-h" id="k-share">Share with your partner</h2><div class="kitbox"><p>Hotels, bookings, favourites, places you have been and saved phrases live on this phone. Send them as a link (WhatsApp works well); opening it on the other phone merges everything, keeping whichever change is newest.</p>'
     + '<button type="button" class="chip on" id="sendPartner">⇄ Send to partner</button>'
     + '<p class="meta small">' + (function(){ try { var a = localStorage.getItem("trip-sent"), b = localStorage.getItem("trip-merged"); return (a ? "Last sent " + when(a) + ". " : "") + (b ? "Last received " + when(b) + "." : ""); } catch (e) { return ""; } })() + '</p></div>';
+  h += flightsHtml();
   h += '<h2 class="kit-h" id="k-hotels">Your hotels</h2><div class="hotels">' + HOTEL_SLOTS.map(function(s){ return hotelCard(s, false); }).join("") + '</div>';
   h += '<h2 class="kit-h" id="k-book">Bookings</h2><p class="meta" id="booksum">' + bookSummary() + '</p>';
   ["tokyo", "kanazawa", "kyoto", "osaka", "nara"].forEach(function(c){
@@ -2124,6 +2139,7 @@ function kitHtml(){
 var TRAINS = [
   {date: "17 Feb", w: "Wed", title: "Haneda to Ginza", time: "About 30 to 35 minutes, no change of train",
    steps: [
+     "CZ385 from Guangzhou lands at Terminal 3 at 13:35. Allow about an hour for immigration, bags and the pram.",
      "From Haneda Terminal 3 the Keikyu station is underground, with lifts down from the arrivals floor.",
      "Take a Keikyu train marked for Higashi-ginza or Asakusa. It runs straight onto the Toei Asakusa Line, about 30 minutes to Shimbashi, and Higashi-ginza is the next stop.",
      "Section L Tsukiji is about a 10 minute flat walk from Higashi-ginza. Find the exit with a lift using the step-free layer on the Tokyo map, or take a taxi from the station."],
@@ -2169,6 +2185,7 @@ var TRAINS = [
    src: ["https://global.jr-central.co.jp/en/info/oversized-baggage/", "https://www.westjr.co.jp/global/en/train/shinkansen/tokaido-sanyo-shinkansen/user-friendly-equipment/"]},
   {date: "3 Mar", w: "Wed", title: "Ueno to Haneda", time: "About 40 minutes, one change",
    steps: [
+     "CZ386 to Guangzhou leaves Terminal 3 at 15:05 and check-in closes at 14:05. Leave the hotel by 11:30 to be at the airport around 12:30.",
      "JR Yamanote or Keihin-Tohoku line from Okachimachi or Ueno to Hamamatsucho, about 13 minutes.",
      "Change to the Tokyo Monorail, which starts at Hamamatsucho, so you can wait for a train with seats. About 13 to 20 minutes to Terminal 3.",
      "Leave more time than you think: check-in, the pram tag and security all take longer with a baby."],
